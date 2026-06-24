@@ -1,11 +1,13 @@
 package net.pms.network.mediaserver.jupnp.support.umsservice;
 
+import java.io.Serial;
 import org.jupnp.model.action.ActionException;
 import org.jupnp.model.types.ErrorCode;
 
 
 public class UmsExtendedServicesException extends ActionException {
 
+	@Serial
 	private static final long serialVersionUID = 1L;
 
 	public UmsExtendedServicesException(ErrorCode errorCode) {

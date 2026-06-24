@@ -376,19 +376,11 @@ public abstract class BaseSearchRequestHandler {
 	}
 
 	private String extractDisplayName(ResultSet resultSet) throws SQLException {
-		switch (getRequestType()) {
-			case TYPE_VIDEO, TYPE_PLAYLIST, TYPE_IMAGE, TYPE_AUDIO -> {
-				return FilenameUtils.getBaseName(resultSet.getString("FILENAME"));
-			}
-			case TYPE_FOLDER -> {
-				return resultSet.getString("name");
-			}
-			default -> {
-				// artificial field 'filename' of a person or similar type is
-				// already the final display name.
-				return resultSet.getString("FILENAME");
-			}
-		}
+		return switch (getRequestType()) {
+			case TYPE_VIDEO, TYPE_PLAYLIST, TYPE_IMAGE, TYPE_AUDIO -> FilenameUtils.getBaseName(resultSet.getString("FILENAME"));
+			case TYPE_FOLDER -> resultSet.getString("name");
+			default -> resultSet.getString("FILENAME");
+		};
 	}
 
 	public int getLibraryResourceCountFromSQL() {

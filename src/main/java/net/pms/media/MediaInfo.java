@@ -179,8 +179,8 @@ public class MediaInfo implements Cloneable {
 		return
 			audioTracks.size() == 2 &&
 			(
-				audioTracks.get(0).isAACLC() ||
-				audioTracks.get(0).isERBSAC()
+				audioTracks.getFirst().isAACLC() ||
+				audioTracks.getFirst().isERBSAC()
 			) &&
 			audioTracks.get(1).isSLS();
 	}
@@ -759,7 +759,7 @@ public class MediaInfo implements Cloneable {
 	private void appendVideoTracks(StringBuilder sb) {
 		sb.append(", Video Tracks: ").append(getVideoTrackCount());
 		for (MediaVideo video : videoTracks) {
-			if (!video.equals(videoTracks.get(0))) {
+			if (!video.equals(videoTracks.getFirst())) {
 				sb.append(",");
 			}
 			sb.append(" [").append(video).append("]");
@@ -769,7 +769,7 @@ public class MediaInfo implements Cloneable {
 	private void appendAudioTracks(StringBuilder sb) {
 		sb.append(", Audio Tracks: ").append(getAudioTrackCount());
 		for (MediaAudio audio : audioTracks) {
-			if (!audio.equals(audioTracks.get(0))) {
+			if (!audio.equals(audioTracks.getFirst())) {
 				sb.append(",");
 			}
 			sb.append(" [").append(audio).append("]");
@@ -779,7 +779,7 @@ public class MediaInfo implements Cloneable {
 	private void appendSubtitleTracks(StringBuilder sb) {
 		sb.append(", Subtitle Tracks: ").append(getSubTrackCount());
 		for (MediaSubtitle subtitleTrack : subtitleTracks) {
-			if (!subtitleTrack.equals(subtitleTracks.get(0))) {
+			if (!subtitleTrack.equals(subtitleTracks.getFirst())) {
 				sb.append(",");
 			}
 			sb.append(" [").append(subtitleTrack).append("]");

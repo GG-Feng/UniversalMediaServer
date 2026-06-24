@@ -16,6 +16,7 @@
  */
 package net.pms.swing.components;
 
+import java.io.Serial;
 import javax.swing.text.html.HTMLEditorKit;
 import javax.swing.text.html.StyleSheet;
 
@@ -32,6 +33,7 @@ import javax.swing.text.html.StyleSheet;
  */
 public class CustomHTMLEditorKit extends HTMLEditorKit {
 
+	@Serial
 	private static final long serialVersionUID = -4110333075630471497L;
 	private StyleSheet customStyleSheet;
 

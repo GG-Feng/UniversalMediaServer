@@ -16,6 +16,7 @@
  */
 package net.pms.dlna.protocolinfo;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.Collection;
 import java.util.Collections;
@@ -52,6 +53,7 @@ import org.slf4j.LoggerFactory;
  */
 public class PanasonicDmpProfiles implements Serializable {
 
+	@Serial
 	private static final long serialVersionUID = 1L;
 
 	/** The logger. */
@@ -485,6 +487,7 @@ public class PanasonicDmpProfiles implements Serializable {
 	 */
 	public static class PanasonicDmpProfileType extends DeviceProtocolInfoSource<PanasonicDmpProfiles> {
 
+		@Serial
 		private static final long serialVersionUID = 1L;
 
 		/**

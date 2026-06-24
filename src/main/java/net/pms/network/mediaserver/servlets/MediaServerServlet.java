@@ -624,7 +624,7 @@ public class MediaServerServlet extends MediaServerHttpServlet {
 		if (ranges.isEmpty()) {
 			return new ByteRange(0L, 0L);
 		} else {
-			return ranges.get(0);
+			return ranges.getFirst();
 		}
 	}
 

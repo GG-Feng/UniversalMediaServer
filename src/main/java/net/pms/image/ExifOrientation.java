@@ -154,26 +154,17 @@ public enum ExifOrientation {
 	 *         value.
 	 */
 	public static ExifOrientation fromDCRawOrientation(int dcRawOrientation) {
-		switch (dcRawOrientation & 7) {
-			case 0:
-				return TOP_LEFT;
-			case 1:
-				return TOP_RIGHT;
-			case 2:
-				return BOTTOM_LEFT;
-			case 3:
-				return BOTTOM_RIGHT;
-			case 4:
-				return LEFT_TOP;
-			case 5:
-				return LEFT_BOTTOM;
-			case 6:
-				return RIGHT_TOP;
-			case 7:
-				return RIGHT_BOTTOM;
-			default:
-				return TOP_LEFT;
-		}
+		return switch (dcRawOrientation & 7) {
+			case 0 -> TOP_LEFT;
+			case 1 -> TOP_RIGHT;
+			case 2 -> BOTTOM_LEFT;
+			case 3 -> BOTTOM_RIGHT;
+			case 4 -> LEFT_TOP;
+			case 5 -> LEFT_BOTTOM;
+			case 6 -> RIGHT_TOP;
+			case 7 -> RIGHT_BOTTOM;
+			default -> TOP_LEFT;
+		};
 	}
 
 	/**
@@ -193,26 +184,17 @@ public enum ExifOrientation {
 	 *         {@link ExifOrientation}.
 	 */
 	public int getDCRawOrientation() {
-		switch (this) {
-			case TOP_LEFT:
-				return 0;
-			case TOP_RIGHT:
-				return 1;
-			case BOTTOM_RIGHT:
-				return 3;
-			case BOTTOM_LEFT:
-				return 2;
-			case LEFT_TOP:
-				return 4;
-			case RIGHT_TOP:
-				return 6;
-			case RIGHT_BOTTOM:
-				return 7;
-			case LEFT_BOTTOM:
-				return 5;
-			default:
-				return 0;
-		}
+		return switch (this) {
+			case TOP_LEFT -> 0;
+			case TOP_RIGHT -> 1;
+			case BOTTOM_RIGHT -> 3;
+			case BOTTOM_LEFT -> 2;
+			case LEFT_TOP -> 4;
+			case RIGHT_TOP -> 6;
+			case RIGHT_BOTTOM -> 7;
+			case LEFT_BOTTOM -> 5;
+			default -> 0;
+		};
 	}
 
 	/**

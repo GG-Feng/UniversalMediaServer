@@ -23,9 +23,11 @@ import com.drew.metadata.Metadata;
 import com.drew.metadata.png.PngDirectory;
 import java.awt.color.ColorSpace;
 import java.awt.image.ColorModel;
+import java.io.Serial;
 import net.pms.util.ParseException;
 
 public class PNGInfo extends ImageInfo {
+	@Serial
 	private static final long serialVersionUID = 1L;
 	protected final int colorType;
 	protected final InterlaceMethod interlaceMethod;
@@ -180,26 +182,26 @@ public class PNGInfo extends ImageInfo {
 		}
 
 		for (Directory directory : metadata.getDirectories()) {
-			if (directory instanceof PngDirectory && PngChunkType.IHDR.equals(((PngDirectory) directory).getPngChunkType())) {
+			if (directory instanceof PngDirectory pngDirectory && PngChunkType.IHDR.equals(pngDirectory.getPngChunkType())) {
 				parsedInfo.format = ImageFormat.PNG;
 				if (
-					((PngDirectory) directory).containsTag(PngDirectory.TAG_IMAGE_WIDTH) &&
-					((PngDirectory) directory).containsTag(PngDirectory.TAG_IMAGE_HEIGHT)
+					pngDirectory.containsTag(PngDirectory.TAG_IMAGE_WIDTH) &&
+					pngDirectory.containsTag(PngDirectory.TAG_IMAGE_HEIGHT)
 				) {
-					parsedInfo.width = ((PngDirectory) directory).getInteger(PngDirectory.TAG_IMAGE_WIDTH);
-					parsedInfo.height = ((PngDirectory) directory).getInteger(PngDirectory.TAG_IMAGE_HEIGHT);
+					parsedInfo.width = pngDirectory.getInteger(PngDirectory.TAG_IMAGE_WIDTH);
+					parsedInfo.height = pngDirectory.getInteger(PngDirectory.TAG_IMAGE_HEIGHT);
 				}
-				if (((PngDirectory) directory).containsTag(PngDirectory.TAG_BITS_PER_SAMPLE)) {
-					parsedInfo.bitDepth = ((PngDirectory) directory).getInteger(PngDirectory.TAG_BITS_PER_SAMPLE);
+				if (pngDirectory.containsTag(PngDirectory.TAG_BITS_PER_SAMPLE)) {
+					parsedInfo.bitDepth = pngDirectory.getInteger(PngDirectory.TAG_BITS_PER_SAMPLE);
 				}
-				if (((PngDirectory) directory).containsTag(PngDirectory.TAG_INTERLACE_METHOD)) {
-					Integer i = ((PngDirectory) directory).getInteger(PngDirectory.TAG_INTERLACE_METHOD);
+				if (pngDirectory.containsTag(PngDirectory.TAG_INTERLACE_METHOD)) {
+					Integer i = pngDirectory.getInteger(PngDirectory.TAG_INTERLACE_METHOD);
 					if (i != null) {
 						((PNGParseInfo) parsedInfo).interlaceMethod = InterlaceMethod.typeOf(i);
 					}
 				}
-				if (((PngDirectory) directory).containsTag(PngDirectory.TAG_COLOR_TYPE)) {
-					Integer i = ((PngDirectory) directory).getInteger(PngDirectory.TAG_COLOR_TYPE);
+				if (pngDirectory.containsTag(PngDirectory.TAG_COLOR_TYPE)) {
+					Integer i = pngDirectory.getInteger(PngDirectory.TAG_COLOR_TYPE);
 					if (i != null) {
 						((PNGParseInfo) parsedInfo).colorType = PngColorType.fromNumericValue(i);
 						switch (((PNGParseInfo) parsedInfo).colorType.getNumericValue()) {
@@ -231,7 +233,7 @@ public class PNGInfo extends ImageInfo {
 					}
 				}
 			}
-			if (directory instanceof PngDirectory && PngChunkType.tRNS.equals(((PngDirectory) directory).getPngChunkType())) {
+			if (directory instanceof PngDirectory pngDirectory1 && PngChunkType.tRNS.equals(pngDirectory1.getPngChunkType())) {
 				((PNGParseInfo) parsedInfo).hasTransparencyChunk = true;
 				if (((PNGParseInfo) parsedInfo).colorType == null || ((PNGParseInfo) parsedInfo).numComponents == null) {
 					throw new ParseException("PNG parsing failed with ancillary chunk tRNS appearing before critical chunk IHDR");
@@ -247,7 +249,7 @@ public class PNGInfo extends ImageInfo {
 				}
 				parsedInfo.numComponents++;
 			}
-			if (directory instanceof PngDirectory && PngChunkType.sBIT.equals(((PngDirectory) directory).getPngChunkType())) {
+			if (directory instanceof PngDirectory pngDirectory2 && PngChunkType.sBIT.equals(pngDirectory2.getPngChunkType())) {
 				((PNGParseInfo) parsedInfo).isModifiedBitDepth = true;
 			}
 		}

@@ -1032,7 +1032,7 @@ public final class MediaTableTVSeries extends MediaTable {
 	public static void updateThumbnailId(final Connection connection, Long id, Long thumbId, String thumbnailSource) {
 		try {
 			try (
-				PreparedStatement ps = connection.prepareStatement(SQL_UPDATE_THUMBID);
+				PreparedStatement ps = connection.prepareStatement(SQL_UPDATE_THUMBID)
 			) {
 				ps.setLong(1, thumbId);
 				ps.setString(2, thumbnailSource);
@@ -1049,7 +1049,7 @@ public final class MediaTableTVSeries extends MediaTable {
 	public static void resetLocalizedThumbnail(final Connection connection) {
 		try {
 			try (
-				PreparedStatement ps = connection.prepareStatement(SQL_UPDATE_THUMB_SRC_LOC);
+				PreparedStatement ps = connection.prepareStatement(SQL_UPDATE_THUMB_SRC_LOC)
 			) {
 				ps.setString(1, ThumbnailSource.TMDB.toString());
 				ps.setString(2, ThumbnailSource.TMDB_LOC.toString());
@@ -1065,7 +1065,7 @@ public final class MediaTableTVSeries extends MediaTable {
 	private static void updateTmdbId(final Connection connection, final long tvSeriesId, final long tmdbId) {
 		try {
 			try (
-				PreparedStatement ps = connection.prepareStatement(SQL_UPDATE_TMDBID);
+				PreparedStatement ps = connection.prepareStatement(SQL_UPDATE_TMDBID)
 			) {
 				ps.setLong(1, tmdbId);
 				ps.setLong(2, tvSeriesId);

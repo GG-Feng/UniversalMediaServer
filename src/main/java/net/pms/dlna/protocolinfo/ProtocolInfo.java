@@ -16,6 +16,7 @@
  */
 package net.pms.dlna.protocolinfo;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.Collections;
 import java.util.Comparator;
@@ -42,6 +43,7 @@ import org.slf4j.LoggerFactory;
  * @author Nadahar
  */
 public class ProtocolInfo implements Comparable<ProtocolInfo>, Serializable {
+	@Serial
 	private static final long serialVersionUID = 1L;
 	private static final Logger LOGGER = LoggerFactory.getLogger(ProtocolInfo.class);
 
@@ -332,8 +334,8 @@ public class ProtocolInfo implements Comparable<ProtocolInfo>, Serializable {
 	public DLNAOrgProfileName getDLNAProfileName() {
 		ProtocolInfoAttribute pnAttribute =
 			attributes.get(KnownProtocolInfoAttributeName.DLNA_ORG_PN);
-		return pnAttribute instanceof DLNAOrgProfileName ?
-			(DLNAOrgProfileName) pnAttribute :
+		return pnAttribute instanceof DLNAOrgProfileName dlnaopn ?
+			dlnaopn :
 			null;
 	}
 
@@ -344,8 +346,8 @@ public class ProtocolInfo implements Comparable<ProtocolInfo>, Serializable {
 	public DLNAOrgOperations getDLNAOperations() {
 		ProtocolInfoAttribute operationsAttribute =
 			attributes.get(KnownProtocolInfoAttributeName.DLNA_ORG_OP);
-		return operationsAttribute instanceof DLNAOrgOperations ?
-			(DLNAOrgOperations) operationsAttribute :
+		return operationsAttribute instanceof DLNAOrgOperations dlnaoo ?
+			dlnaoo :
 			null;
 	}
 
@@ -356,8 +358,8 @@ public class ProtocolInfo implements Comparable<ProtocolInfo>, Serializable {
 	public DLNAOrgPlaySpeeds getDLNAPlaySpeeds() {
 		ProtocolInfoAttribute playSpeedsAttribute =
 			attributes.get(KnownProtocolInfoAttributeName.DLNA_ORG_PS);
-		return playSpeedsAttribute instanceof DLNAOrgPlaySpeeds ?
-			(DLNAOrgPlaySpeeds) playSpeedsAttribute :
+		return playSpeedsAttribute instanceof DLNAOrgPlaySpeeds dlnaops ?
+			dlnaops :
 			null;
 	}
 
@@ -368,8 +370,8 @@ public class ProtocolInfo implements Comparable<ProtocolInfo>, Serializable {
 	public DLNAOrgConversionIndicator getDLNAConversionIndicator() {
 		ProtocolInfoAttribute conversionIndicatorAttribute =
 			attributes.get(KnownProtocolInfoAttributeName.DLNA_ORG_CI);
-		return conversionIndicatorAttribute instanceof DLNAOrgConversionIndicator ?
-			(DLNAOrgConversionIndicator) conversionIndicatorAttribute :
+		return conversionIndicatorAttribute instanceof DLNAOrgConversionIndicator dlnaoci ?
+			dlnaoci :
 			null;
 	}
 
@@ -380,8 +382,8 @@ public class ProtocolInfo implements Comparable<ProtocolInfo>, Serializable {
 	public DLNAOrgFlags getFlags() {
 		ProtocolInfoAttribute flagsAttribute =
 			attributes.get(KnownProtocolInfoAttributeName.DLNA_ORG_FLAGS);
-		return flagsAttribute instanceof DLNAOrgFlags ?
-			(DLNAOrgFlags) flagsAttribute :
+		return flagsAttribute instanceof DLNAOrgFlags dlnaof ?
+			dlnaof :
 			null;
 	}
 
@@ -734,6 +736,7 @@ public class ProtocolInfo implements Comparable<ProtocolInfo>, Serializable {
 	 */
 	public static class AttributeComparator implements Comparator<ProtocolInfoAttributeName>, Serializable {
 
+		@Serial
 		private static final long serialVersionUID = 1L;
 		/** Defines the sort order for known attributes */
 		public static final List<ProtocolInfoAttributeName> DEFINED_ORDER = List.of(

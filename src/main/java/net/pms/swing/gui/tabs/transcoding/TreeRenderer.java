@@ -19,6 +19,7 @@ package net.pms.swing.gui.tabs.transcoding;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Font;
+import java.io.Serial;
 import javax.swing.BorderFactory;
 import javax.swing.JTree;
 import javax.swing.border.Border;
@@ -29,6 +30,7 @@ import net.pms.swing.gui.JavaGui;
 
 public class TreeRenderer extends DefaultTreeCellRenderer {
 
+	@Serial
 	private static final long serialVersionUID = 8830634234336247114L;
 	private static final String ICON_TREEMENU_CATEGORY = "icon-treemenu-category." + (SwingUtil.HDPI_AWARE ? "svg" : "png");
 	private static final String ICON_TREEMENU_ENGINE_DISABLED = "icon-treemenu-enginedisabled." + (SwingUtil.HDPI_AWARE ? "svg" : "png");
@@ -57,8 +59,8 @@ public class TreeRenderer extends DefaultTreeCellRenderer {
 	) {
 		super.getTreeCellRendererComponent(tree, value, sel, expanded, leaf, row, hasFocus);
 
-		if (leaf && value instanceof TreeNodeSettings) {
-			Engine player = ((TreeNodeSettings) value).getPlayer();
+		if (leaf && value instanceof TreeNodeSettings settings) {
+			Engine player = settings.getPlayer();
 			if (player == null) {
 				setIcon(JavaGui.readImageIcon(ICON_TREEMENU_CATEGORY));
 				setToolTipText(null);
@@ -75,7 +77,7 @@ public class TreeRenderer extends DefaultTreeCellRenderer {
 				setToolTipText(player.getStatusText());
 			}
 
-			if (player != null && ((TreeNodeSettings) value).getParent().getIndex((TreeNodeSettings) value) == 0) {
+			if (player != null && settings.getParent().getIndex(settings) == 0) {
 				setFont(getFont().deriveFont(Font.BOLD));
 			} else {
 				setFont(getFont().deriveFont(Font.PLAIN));

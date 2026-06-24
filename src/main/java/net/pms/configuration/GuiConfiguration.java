@@ -30,7 +30,6 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -164,7 +163,7 @@ public class GuiConfiguration implements Serializable {
 		GuiConfiguration conf = null;
 		Path path = null;
 		try {
-			path = Paths.get(UmsConfiguration.getProfileDirectory()).resolve("GUI.conf");
+			path = Path.of(UmsConfiguration.getProfileDirectory()).resolve("GUI.conf");
 			if (Files.exists(path)) {
 				LOGGER.info("Getting gui configuration file : " + path);
 				String json = Files.readString(path, StandardCharsets.UTF_8);

@@ -414,7 +414,7 @@ public abstract class DatabaseHelper {
 						WHERE + "TABLE_NAME" + EQUAL + "'" + tableName + "'" + AND + "CONSTRAINT_TYPE" + EQUAL + "'REFERENTIAL'";
 				}
 			}
-			try (PreparedStatement stmt = connection.prepareStatement(sql); ResultSet rs = stmt.executeQuery();) {
+			try (PreparedStatement stmt = connection.prepareStatement(sql); ResultSet rs = stmt.executeQuery()) {
 				while (rs.next()) {
 					hasConstraint = true;
 					try (Statement statement = connection.createStatement()) {

@@ -17,6 +17,7 @@
 package net.pms.dlna;
 
 import java.io.IOException;
+import java.io.Serial;
 
 /**
  * An {@link IOException} indicating a DLNA media format profile related issue.
@@ -25,6 +26,7 @@ import java.io.IOException;
  */
 public class DLNAProfileException extends IOException {
 
+	@Serial
 	private static final long serialVersionUID = 1L;
 
 	public DLNAProfileException() {

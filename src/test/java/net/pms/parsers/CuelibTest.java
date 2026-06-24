@@ -42,8 +42,8 @@ public class CuelibTest {
 			return;
 		}
 		List<FileData> files = sheet.getFileData();
-		List<TrackData> tracks = files.get(0).getTrackData();
-		TrackData track = tracks.get(0);
+		List<TrackData> tracks = files.getFirst().getTrackData();
+		TrackData track = tracks.getFirst();
 		assertTrue(track.getTitle().matches("Reverence"), "\"Reverence\" is valid title for track 01");
 		assertTrue(track.getPerformer().matches("Faithless"), "\"Faithless\" is valid performer for track 01");
 		track = tracks.get(1);

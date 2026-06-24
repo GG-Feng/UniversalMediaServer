@@ -288,8 +288,10 @@ public enum NTStatus {
 	 */
 	STATUS_CALLBACK_RETURNED_THREAD_AFFINITY(
 		0xC0000721L,
-		"A threadpool worker thread entered a callback at thread affinity %p and exited at affinity %p.\n\n" +
-		"This is unexpected, indicating that the callback missed restoring the priority."),
+		"""
+		A threadpool worker thread entered a callback at thread affinity %p and exited at affinity %p.
+		
+		This is unexpected, indicating that the callback missed restoring the priority."""),
 
 	/**
 	 * {Object Exists} An attempt was made to create an object but the object
@@ -722,10 +724,13 @@ public enum NTStatus {
 	 */
 	STATUS_GRAPHICS_PARTIAL_DATA_POPULATED(
 		0x401E000AL,
-		"The specified buffer is not big enough to contain the entire requested dataset. " +
-		"Partial data is populated up to the size of the buffer.\n\nThe caller needs to " +
-		"provide a buffer of the size as specified in the partially populated buffer's " +
-		"content (interface specific)."),
+		"""
+		The specified buffer is not big enough to contain the entire requested dataset. \
+		Partial data is populated up to the size of the buffer.
+		
+		The caller needs to \
+		provide a buffer of the size as specified in the partially populated buffer's \
+		content (interface specific)."""),
 
 	/**
 	 * The kernel driver detected a version mismatch between it and the user
@@ -5376,8 +5381,10 @@ public enum NTStatus {
 	 */
 	STATUS_CALLBACK_RETURNED_THREAD_PRIORITY(
 		0xC000071BL,
-		"A threadpool worker thread entered a callback at thread base priority 0x%x and exited at priority 0x%x." +
-		"\n\nThis is unexpected, indicating that the callback missed restoring the priority."),
+		"""
+		A threadpool worker thread entered a callback at thread base priority 0x%x and exited at priority 0x%x.
+		
+		This is unexpected, indicating that the callback missed restoring the priority."""),
 
 	/**
 	 * An invalid thread, handle %p, is specified for this operation. Possibly,
@@ -5395,8 +5402,10 @@ public enum NTStatus {
 	 */
 	STATUS_CALLBACK_RETURNED_TRANSACTION(
 		0xC000071DL,
-		"A threadpool worker thread entered a callback, which left transaction state.\n\n" +
-		"This is unexpected, indicating that the callback missed clearing the transaction."),
+		"""
+		A threadpool worker thread entered a callback, which left transaction state.
+		
+		This is unexpected, indicating that the callback missed clearing the transaction."""),
 
 	/**
 	 * A threadpool worker thread entered a callback, which left the loader lock
@@ -5407,8 +5416,10 @@ public enum NTStatus {
 	 */
 	STATUS_CALLBACK_RETURNED_LDR_LOCK(
 		0xC000071EL,
-		"A threadpool worker thread entered a callback, which left the loader lock held.\n\n" +
-		"This is unexpected, indicating that the callback missed releasing the lock."),
+		"""
+		A threadpool worker thread entered a callback, which left the loader lock held.
+		
+		This is unexpected, indicating that the callback missed releasing the lock."""),
 
 	/**
 	 * A threadpool worker thread entered a callback, which left with preferred
@@ -5418,8 +5429,10 @@ public enum NTStatus {
 	 */
 	STATUS_CALLBACK_RETURNED_LANG(
 		0xC000071FL,
-		"A threadpool worker thread entered a callback, which left with preferred languages set.\n\n" +
-		"This is unexpected, indicating that the callback missed clearing them."),
+		"""
+		A threadpool worker thread entered a callback, which left with preferred languages set.
+		
+		This is unexpected, indicating that the callback missed clearing them."""),
 
 	/**
 	 * A threadpool worker thread entered a callback, which left with background
@@ -5430,8 +5443,10 @@ public enum NTStatus {
 	 */
 	STATUS_CALLBACK_RETURNED_PRI_BACK(
 		0xC0000720L,
-		"A threadpool worker thread entered a callback, which left with background priorities set.\n\n" +
-		"This is unexpected, indicating that the callback missed restoring the original priorities."),
+		"""
+		A threadpool worker thread entered a callback, which left with background priorities set.
+		
+		This is unexpected, indicating that the callback missed restoring the original priorities."""),
 
 	/** The attempted operation required self healing to be enabled. */
 	STATUS_DISK_REPAIR_DISABLED(0xC0000800L, "The attempted operation required self healing to be enabled."),
@@ -8179,11 +8194,15 @@ public enum NTStatus {
 	 */
 	STATUS_GRAPHICS_OPM_PROTECTED_OUTPUT_DOES_NOT_HAVE_COPP_SEMANTICS(
 		0xC01E051CL,
-		"The DxgkDdiOPMGetCOPPCompatibleInformation, DxgkDdiOPMGetInformation, or DxgkDdiOPMConfigureProtectedOutput " +
-		"function failed. This error is returned only if a protected output has OPM semantics.\n\n" +
-		"DxgkDdiOPMGetCOPPCompatibleInformation always returns this error if a protected output has OPM semantics.\n\n" +
-		"DxgkDdiOPMGetInformation returns this error code if the caller requested COPP-specific information.\n\n" +
-		"DxgkDdiOPMConfigureProtectedOutput returns this error when the caller tries to use a COPP-specific command."),
+		"""
+		The DxgkDdiOPMGetCOPPCompatibleInformation, DxgkDdiOPMGetInformation, or DxgkDdiOPMConfigureProtectedOutput \
+		function failed. This error is returned only if a protected output has OPM semantics.
+		
+		DxgkDdiOPMGetCOPPCompatibleInformation always returns this error if a protected output has OPM semantics.
+		
+		DxgkDdiOPMGetInformation returns this error code if the caller requested COPP-specific information.
+		
+		DxgkDdiOPMConfigureProtectedOutput returns this error when the caller tries to use a COPP-specific command."""),
 
 	/**
 	 * The DxgkDdiOPMGetInformation and DxgkDdiOPMGetCOPPCompatibleInformation
@@ -8218,12 +8237,16 @@ public enum NTStatus {
 	 */
 	STATUS_GRAPHICS_OPM_PROTECTED_OUTPUT_DOES_NOT_HAVE_OPM_SEMANTICS(
 		0xC01E051FL,
-		"The DxgkDdiOPMGetCOPPCompatibleInformation, DxgkDdiOPMGetInformation, or " +
-		"DxgkDdiOPMConfigureProtectedOutput function failed. This error is returned " +
-		"only if a protected output has COPP semantics.\n\n" +
-		"DxgkDdiOPMGetCOPPCompatibleInformation returns this error code if the caller requested OPM-specific information.\n\n" +
-		"DxgkDdiOPMGetInformation always returns this error if a protected output has COPP semantics.\n\n" +
-		"DxgkDdiOPMConfigureProtectedOutput returns this error when the caller tries to use an OPM-specific command."),
+		"""
+		The DxgkDdiOPMGetCOPPCompatibleInformation, DxgkDdiOPMGetInformation, or \
+		DxgkDdiOPMConfigureProtectedOutput function failed. This error is returned \
+		only if a protected output has COPP semantics.
+		
+		DxgkDdiOPMGetCOPPCompatibleInformation returns this error code if the caller requested OPM-specific information.
+		
+		DxgkDdiOPMGetInformation always returns this error if a protected output has COPP semantics.
+		
+		DxgkDdiOPMConfigureProtectedOutput returns this error when the caller tries to use an OPM-specific command."""),
 
 	/**
 	 * The DxgkDdiOPMGetCOPPCompatibleInformation and

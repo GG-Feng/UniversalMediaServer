@@ -17,6 +17,7 @@
 package net.pms.platform.mac.types;
 
 import com.sun.jna.NativeLong;
+import java.io.Serial;
 
 
 /**
@@ -24,6 +25,7 @@ import com.sun.jna.NativeLong;
  */
 public class IOServiceT extends IORegistryEntryT {
 
+	@Serial
 	private static final long serialVersionUID = 1L;
 
 	/**

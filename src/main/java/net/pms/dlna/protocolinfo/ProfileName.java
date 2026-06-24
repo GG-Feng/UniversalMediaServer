@@ -16,6 +16,7 @@
  */
 package net.pms.dlna.protocolinfo;
 
+import java.io.Serial;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Locale;
@@ -160,6 +161,7 @@ public interface ProfileName extends ProtocolInfoAttribute {
 	 */
 	public abstract static class AbstractDefaultProfileName implements ProfileName {
 
+		@Serial
 		private static final long serialVersionUID = 1L;
 
 		/** The profile name value. */
@@ -357,6 +359,7 @@ public interface ProfileName extends ProtocolInfoAttribute {
 	 */
 	public static class DefaultGenericProfileName extends AbstractDefaultProfileName {
 
+		@Serial
 		private static final long serialVersionUID = 1L;
 
 		/**

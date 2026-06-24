@@ -31,7 +31,6 @@ import java.net.URI;
 import java.net.URISyntaxException;
 import java.nio.charset.Charset;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -242,18 +241,18 @@ public class PlatformUtils implements IPlatformUtils {
 				List<Path> result = new ArrayList<>();
 				UserDirectories userDirs = UserDirectories.get();
 				if (userDirs.videoDir != null) {
-					result.add(Paths.get(userDirs.videoDir));
+					result.add(Path.of(userDirs.videoDir));
 					if (userDirs.audioDir != null) {
-						result.add(Paths.get(userDirs.audioDir));
+						result.add(Path.of(userDirs.audioDir));
 					}
 					if (userDirs.pictureDir != null) {
-						result.add(Paths.get(userDirs.pictureDir));
+						result.add(Path.of(userDirs.pictureDir));
 					}
 					if (userDirs.publicDir != null) {
-						result.add(Paths.get(userDirs.publicDir));
+						result.add(Path.of(userDirs.publicDir));
 					}
 				} else {
-					result.add(Paths.get(userDirs.homeDir));
+					result.add(Path.of(userDirs.homeDir));
 				}
 				defaultFolders = Collections.unmodifiableList(result);
 			}

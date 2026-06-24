@@ -16,6 +16,7 @@
  */
 package net.pms.dlna.protocolinfo;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.Collections;
 import java.util.HashMap;
@@ -36,6 +37,7 @@ import org.slf4j.LoggerFactory;
 public class MimeType implements Comparable<MimeType>, Serializable {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(MimeType.class);
+	@Serial
 	private static final long serialVersionUID = 1L;
 
 	/** The wildcard character */

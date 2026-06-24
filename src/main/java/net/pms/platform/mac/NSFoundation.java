@@ -23,7 +23,6 @@ import com.sun.jna.Pointer;
 import jakarta.annotation.Nonnull;
 import jakarta.annotation.Nullable;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -112,7 +111,7 @@ public class NSFoundation {
 			NSFoundationIF.INSTANCE.CFBridgingRetain(NSFoundationIF.INSTANCE.NSHomeDirectory())
 		);
 		try {
-			return Paths.get(cfStringRef.toString());
+			return Path.of(cfStringRef.toString());
 		} finally {
 			CoreFoundation.INSTANCE.CFRelease(cfStringRef);
 		}
@@ -139,7 +138,7 @@ public class NSFoundation {
 		}
 		CFStringRef cfStringRef = new CFStringRef(NSFoundationIF.INSTANCE.CFBridgingRetain(nsString));
 		try {
-			return Paths.get(cfStringRef.toString());
+			return Path.of(cfStringRef.toString());
 		} finally {
 			CoreFoundation.INSTANCE.CFRelease(cfStringRef);
 		}
@@ -160,7 +159,7 @@ public class NSFoundation {
 			NSFoundationIF.INSTANCE.CFBridgingRetain(NSFoundationIF.INSTANCE.NSTemporaryDirectory())
 		);
 		try {
-			return Paths.get(cfStringRef.toString());
+			return Path.of(cfStringRef.toString());
 		} finally {
 			CoreFoundation.INSTANCE.CFRelease(cfStringRef);
 		}
@@ -180,7 +179,7 @@ public class NSFoundation {
 			NSFoundationIF.INSTANCE.CFBridgingRetain(NSFoundationIF.INSTANCE.NSOpenStepRootDirectory())
 		);
 		try {
-			return Paths.get(cfStringRef.toString());
+			return Path.of(cfStringRef.toString());
 		} finally {
 			CoreFoundation.INSTANCE.CFRelease(cfStringRef);
 		}
@@ -230,7 +229,7 @@ public class NSFoundation {
 				CFTypeRef nsPathString =  CoreFoundation.INSTANCE.CFArrayGetValueAtIndex(cfArrayRef, i);
 				if (nsPathString != null) {
 					CFStringRef cfStringRef = new CFStringRef(NSFoundationIF.INSTANCE.CFBridgingRetain(nsPathString.getPointer()));
-					result.add(Paths.get(cfStringRef.toString()));
+					result.add(Path.of(cfStringRef.toString()));
 					CoreFoundation.INSTANCE.CFRelease(cfStringRef);
 				}
 			}

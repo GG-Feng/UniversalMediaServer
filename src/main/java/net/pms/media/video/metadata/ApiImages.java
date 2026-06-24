@@ -26,27 +26,27 @@ public class ApiImages extends  ArrayList<HashMap<String, List<ApiImage>>> {
 	private static final String POSTERS = "posters";
 
 	public List<ApiImage> getBackDrops() {
-		return this.isEmpty() ? this.get(0).get(BACKDROPS) : null;
+		return this.isEmpty() ? this.getFirst().get(BACKDROPS) : null;
 	}
 
 	public boolean hasBackDrop() {
-		return !this.isEmpty() && this.get(0).containsKey(BACKDROPS) && !this.get(0).get(BACKDROPS).isEmpty();
+		return !this.isEmpty() && this.getFirst().containsKey(BACKDROPS) && !this.getFirst().get(BACKDROPS).isEmpty();
 	}
 
 	public List<ApiImage> getLogos() {
-		return this.isEmpty() ? this.get(0).get(LOGOS) : null;
+		return this.isEmpty() ? this.getFirst().get(LOGOS) : null;
 	}
 
 	public boolean hasLogo() {
-		return !this.isEmpty() && this.get(0).containsKey(LOGOS) && !this.get(0).get(LOGOS).isEmpty();
+		return !this.isEmpty() && this.getFirst().containsKey(LOGOS) && !this.getFirst().get(LOGOS).isEmpty();
 	}
 
 	public List<ApiImage> getPosters() {
-		return this.isEmpty() ? this.get(0).get(POSTERS) : null;
+		return this.isEmpty() ? this.getFirst().get(POSTERS) : null;
 	}
 
 	public boolean hasPoster() {
-		return !this.isEmpty() && this.get(0).containsKey(POSTERS) && !this.get(0).get(POSTERS).isEmpty();
+		return !this.isEmpty() && this.getFirst().containsKey(POSTERS) && !this.getFirst().get(POSTERS).isEmpty();
 	}
 
 }

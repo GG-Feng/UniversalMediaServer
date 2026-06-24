@@ -26,7 +26,7 @@ public class ApiExternalIDs extends ArrayList<HashMap<String, String>> {
 	}
 
 	public String getImdbId() {
-		return !isEmpty() && get(0).containsKey("imdb_id") ? get(0).get("imdb_id") : null;
+		return !isEmpty() && getFirst().containsKey("imdb_id") ? getFirst().get("imdb_id") : null;
 	}
 
 	public boolean hasFacebookId() {
@@ -34,7 +34,7 @@ public class ApiExternalIDs extends ArrayList<HashMap<String, String>> {
 	}
 
 	public String getFacebookId() {
-		return !isEmpty() && get(0).containsKey("facebook_id") ? get(0).get("facebook_id") : null;
+		return !isEmpty() && getFirst().containsKey("facebook_id") ? getFirst().get("facebook_id") : null;
 	}
 
 	public boolean hasInstagramId() {
@@ -42,7 +42,7 @@ public class ApiExternalIDs extends ArrayList<HashMap<String, String>> {
 	}
 
 	public String getInstagramId() {
-		return !isEmpty() && get(0).containsKey("instagram_id") ? get(0).get("instagram_id") : null;
+		return !isEmpty() && getFirst().containsKey("instagram_id") ? getFirst().get("instagram_id") : null;
 	}
 
 	public boolean hasTwitterId() {
@@ -50,7 +50,7 @@ public class ApiExternalIDs extends ArrayList<HashMap<String, String>> {
 	}
 
 	public String getTwitterId() {
-		return !isEmpty() && get(0).containsKey("twitter_id") ? get(0).get("twitter_id") : null;
+		return !isEmpty() && getFirst().containsKey("twitter_id") ? getFirst().get("twitter_id") : null;
 	}
 
 }

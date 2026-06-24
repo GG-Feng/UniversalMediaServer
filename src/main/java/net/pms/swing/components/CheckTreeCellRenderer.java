@@ -18,12 +18,14 @@ package net.pms.swing.components;
 
 import java.awt.BorderLayout;
 import java.awt.Component;
+import java.io.Serial;
 import javax.swing.JPanel;
 import javax.swing.JTree;
 import javax.swing.tree.TreeCellRenderer;
 import javax.swing.tree.TreePath;
 
 public class CheckTreeCellRenderer extends JPanel implements TreeCellRenderer {
+	@Serial
 	private static final long serialVersionUID = 5762499761493341720L;
 	private final CheckTreeSelectionModel selectionModel;
 	private final TreeCellRenderer delegate;

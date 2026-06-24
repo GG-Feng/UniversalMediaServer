@@ -223,7 +223,7 @@ public final class UserTableGroups extends UserTable {
 		try {
 			try (
 				Statement statement = connection.createStatement();
-				ResultSet resultSet = statement.executeQuery(SQL_GET_ALL);
+				ResultSet resultSet = statement.executeQuery(SQL_GET_ALL)
 			) {
 				while (resultSet.next()) {
 					result.add(resultSetToGroup(resultSet));

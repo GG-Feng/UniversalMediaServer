@@ -18,6 +18,7 @@
 package net.pms.swing.gui.tabs.general;
 
 import java.awt.*;
+import java.io.Serial;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -40,6 +41,7 @@ import org.slf4j.LoggerFactory;
 public class SelectRenderers extends JPanel {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(SelectRenderers.class);
+	@Serial
 	private static final long serialVersionUID = -2724796596060834064L;
 	private static final UmsConfiguration CONFIGURATION = PMS.getConfiguration();
 	private CheckTreeManager checkTreeManager;
@@ -110,9 +112,9 @@ public class SelectRenderers extends JPanel {
 		// Refresh setting if modified
 		List<String> savedSelectedRenderers = CONFIGURATION.getSelectedRenderers();
 		TreePath root = new TreePath(allRenderers);
-		if (savedSelectedRenderers.isEmpty() || (savedSelectedRenderers.size() == 1 && savedSelectedRenderers.get(0) == null)) {
+		if (savedSelectedRenderers.isEmpty() || (savedSelectedRenderers.size() == 1 && savedSelectedRenderers.getFirst() == null)) {
 			checkTreeManager.getSelectionModel().clearSelection();
-		} else if (savedSelectedRenderers.size() == 1 && savedSelectedRenderers.get(0).equals(RendererConfigurations.ALL_RENDERERS_KEY)) {
+		} else if (savedSelectedRenderers.size() == 1 && savedSelectedRenderers.getFirst().equals(RendererConfigurations.ALL_RENDERERS_KEY)) {
 			checkTreeManager.getSelectionModel().setSelectionPath(root);
 		} else {
 			if (root.getLastPathComponent() instanceof SearchableMutableTreeNode rootNode) {

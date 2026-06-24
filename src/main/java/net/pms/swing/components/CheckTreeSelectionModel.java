@@ -16,6 +16,7 @@
  */
 package net.pms.swing.components;
 
+import java.io.Serial;
 import java.util.ArrayList;
 import java.util.Stack;
 import javax.swing.tree.DefaultTreeSelectionModel;
@@ -25,6 +26,7 @@ import javax.swing.tree.TreeSelectionModel;
 
 // @author Santhosh Kumar T - santhosh@in.fiorano.com
 public class CheckTreeSelectionModel extends DefaultTreeSelectionModel {
+	@Serial
 	private static final long serialVersionUID = 6785975582865715495L;
 	private final TreeModel model;
 

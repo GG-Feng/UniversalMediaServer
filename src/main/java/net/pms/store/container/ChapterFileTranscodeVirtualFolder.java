@@ -56,7 +56,7 @@ public class ChapterFileTranscodeVirtualFolder extends LocalizedStoreContainer {
 	protected void resolveOnce() {
 		if (getChildren().size() == 1) {
 			// OK
-			StoreResource child = getChildren().get(0);
+			StoreResource child = getChildren().getFirst();
 			if (child instanceof StoreItem item) {
 				item.syncResolve();
 				int nbMinutes = (int) (item.getMediaInfo().getDurationInSeconds() / 60);

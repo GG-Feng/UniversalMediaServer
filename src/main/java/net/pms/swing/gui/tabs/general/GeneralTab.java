@@ -550,8 +550,8 @@ public class GeneralTab {
 	private KeyedComboBoxModel<String, String> createNetworkInterfacesModel() {
 		List<String> keys = NetworkConfiguration.getDisplayNames();
 		List<String> names = NetworkConfiguration.getDisplayNamesWithAddress();
-		keys.add(0, "");
-		names.add(0, "");
+		keys.addFirst("");
+		names.addFirst("");
 		return new KeyedComboBoxModel<>(
 			keys.toArray(String[]::new),
 			names.toArray(String[]::new)

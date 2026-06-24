@@ -16,6 +16,8 @@
  */
 package net.pms.util;
 
+import java.io.Serial;
+
 /**
  * A checked {@link Exception} indicating that something is not as expected.
  *
@@ -23,6 +25,7 @@ package net.pms.util;
  */
 public class InvalidStateException extends Exception {
 
+	@Serial
 	private static final long serialVersionUID = 1L;
 
 	public InvalidStateException() {

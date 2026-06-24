@@ -66,7 +66,7 @@ public class CueFolder extends StoreContainer {
 				List<FileData> files = sheet.getFileData();
 				// only the first one
 				if (!files.isEmpty()) {
-					FileData f = files.get(0);
+					FileData f = files.getFirst();
 					List<TrackData> tracks = f.getTrackData();
 					TranscodingSettings defaultTranscodingSettings = null;
 					MediaInfo originalMedia = null;
@@ -74,7 +74,7 @@ public class CueFolder extends StoreContainer {
 					for (int i = 0; i < tracks.size(); i++) {
 						TrackData track = tracks.get(i);
 						if (i > 0) {
-							double end = getTime(track.getIndices().get(0).getPosition());
+							double end = getTime(track.getIndices().getFirst().getPosition());
 							if (addedResources.isEmpty()) {
 								// seems the first file was invalid or non existent
 								return;
@@ -91,7 +91,7 @@ public class CueFolder extends StoreContainer {
 								LOGGER.debug("Track #" + i + " split range: " + item.getSplitRange().getStartOrZero() + " - " + item.getSplitRange().getDuration());
 							}
 						}
-						Position start = track.getIndices().get(0).getPosition();
+						Position start = track.getIndices().getFirst().getPosition();
 						RealFile realFile = new RealFile(renderer, new File(playlistfile.getParentFile(), f.getFile()));
 						addChild(realFile);
 						addedResources.add(realFile);
@@ -151,7 +151,7 @@ public class CueFolder extends StoreContainer {
 					}
 
 					if (!tracks.isEmpty() && !addedResources.isEmpty()) {
-						StoreResource lastTrack = addedResources.get(addedResources.size() - 1);
+						StoreResource lastTrack = addedResources.getLast();
 						if (lastTrack instanceof StoreItem item) {
 							TimeRange lastTrackSplitRange = item.getSplitRange();
 							MediaInfo lastTrackMedia = item.getMediaInfo();

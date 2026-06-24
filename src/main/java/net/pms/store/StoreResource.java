@@ -172,7 +172,7 @@ public abstract class StoreResource implements Cloneable, Runnable {
 		ArrayList<String> res = new ArrayList<>();
 		res.add(getId());
 		while (tmp != null) {
-			res.add(0, tmp.getId());
+			res.addFirst(tmp.getId());
 			tmp = tmp.getParent();
 		}
 		return StringUtils.join(res, '.');
@@ -942,7 +942,7 @@ public abstract class StoreResource implements Cloneable, Runnable {
 					return mediaInfo.getAudioMetadata().getGenre();
 				}
 			} else if (mediaInfo.isVideo() && mediaInfo.hasVideoMetadata() && mediaInfo.getVideoMetadata().getGenres() != null) {
-				return mediaInfo.getVideoMetadata().getGenres().get(0);
+				return mediaInfo.getVideoMetadata().getGenres().getFirst();
 			}
 		}
 		return null;

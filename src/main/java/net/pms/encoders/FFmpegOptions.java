@@ -15,7 +15,7 @@
  * Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
  */
 package net.pms.encoders;
-
+import java.io.Serial;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -26,6 +26,7 @@ import net.pms.util.ProcessUtil;
 public class FFmpegOptions extends OptionsHashMap {
 	// ffmpeg [global_options] {[input_file_options] -i ‘input_file’} ... {[output_file_options] ‘output_file’} ...
 
+	@Serial
 	private static final long serialVersionUID = -1283795835781170081L;
 
 	// options that go in the 'global_options' slot
@@ -132,6 +133,7 @@ public class FFmpegOptions extends OptionsHashMap {
 // A HashMap of options and args (if any)
 // which preserves insertion order
 class OptionsHashMap extends LinkedHashMap<String, String> {
+	@Serial
 	private static final long serialVersionUID = 7021453139296691483L;
 
 	public void addAll(List<String> args) {

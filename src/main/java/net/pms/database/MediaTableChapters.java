@@ -145,7 +145,7 @@ public class MediaTableChapters extends MediaTable {
 		}
 
 		try (
-			PreparedStatement updateStatement = connection.prepareStatement(SQL_GET_ALL_BY_FILEID_ID_LANG, ResultSet.TYPE_FORWARD_ONLY, ResultSet.CONCUR_UPDATABLE);
+			PreparedStatement updateStatement = connection.prepareStatement(SQL_GET_ALL_BY_FILEID_ID_LANG, ResultSet.TYPE_FORWARD_ONLY, ResultSet.CONCUR_UPDATABLE)
 		) {
 			for (MediaChapter chapter : media.getChapters()) {
 				updateStatement.clearParameters();

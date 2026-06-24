@@ -89,7 +89,7 @@ public class PairTest {
 		list.add(pair2);
 		list.add(pair3);
 		Collections.sort(list);
-		assertEquals(pair2, list.get(0));
+		assertEquals(pair2, list.getFirst());
 		assertEquals(pair3, list.get(1));
 		assertEquals(pair, list.get(2));
 

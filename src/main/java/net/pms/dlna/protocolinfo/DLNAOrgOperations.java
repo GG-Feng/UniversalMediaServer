@@ -16,6 +16,7 @@
  */
 package net.pms.dlna.protocolinfo;
 
+import java.io.Serial;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import net.pms.dlna.protocolinfo.ProtocolInfoAttributeName.KnownProtocolInfoAttributeName;
@@ -31,6 +32,7 @@ import org.jupnp.support.model.Protocol;
  */
 public abstract class DLNAOrgOperations implements ProtocolInfoAttribute {
 
+	@Serial
 	private static final long serialVersionUID = 1L;
 
 	/** The static attribute name always used for this class */
@@ -246,6 +248,7 @@ public abstract class DLNAOrgOperations implements ProtocolInfoAttribute {
 	 * @author Nadahar
 	 */
 	public static class DLNAOrgOperationsHTTP extends DLNAOrgOperations {
+		@Serial
 		private static final long serialVersionUID = 1L;
 
 		/** Neither flag is set, corresponds to {@code "00"} */
@@ -292,6 +295,7 @@ public abstract class DLNAOrgOperations implements ProtocolInfoAttribute {
 	 */
 	public static class DLNAOrgOperationsRTP extends DLNAOrgOperations {
 
+		@Serial
 		private static final long serialVersionUID = 1L;
 
 		/** Neither flag is set, corresponds to {@code "00"} */
@@ -322,6 +326,6 @@ public abstract class DLNAOrgOperations implements ProtocolInfoAttribute {
 		TIME_SEEK,
 
 		/** Range HTTP header or Range header depending on the {@link Protocol} */
-		HEADER;
+		HEADER
 	}
 }

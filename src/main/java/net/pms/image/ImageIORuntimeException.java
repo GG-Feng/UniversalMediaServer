@@ -17,6 +17,7 @@
 package net.pms.image;
 
 import java.io.IOException;
+import java.io.Serial;
 
 /**
  * This is simply a checked wrapper for {@link RuntimeException}s thrown by
@@ -29,6 +30,7 @@ import java.io.IOException;
  */
 
 public class ImageIORuntimeException extends IOException {
+	@Serial
 	private static final long serialVersionUID = 1L;
 
 	public ImageIORuntimeException(RuntimeException cause) {

@@ -16,6 +16,7 @@
  */
 package net.pms.dlna.protocolinfo;
 
+import java.io.Serial;
 import net.pms.dlna.protocolinfo.ProtocolInfoAttributeName.KnownProtocolInfoAttributeName;
 
 /**
@@ -124,6 +125,7 @@ public interface AribOrJpProfileName extends ProfileName {
 	 */
 	public static class DefaultAribOrJpProfileName extends AbstractDefaultProfileName implements AribOrJpProfileName {
 
+		@Serial
 		private static final long serialVersionUID = 1L;
 
 		/**

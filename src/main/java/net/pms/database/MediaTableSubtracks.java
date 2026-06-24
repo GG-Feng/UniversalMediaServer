@@ -171,7 +171,7 @@ public class MediaTableSubtracks extends MediaTable {
 
 		int trackCount = media.getSubtitleTrackCount();
 		try (
-			PreparedStatement updateStatment = connection.prepareStatement(SQL_DELETE_BY_FILEID_ID_GREATER_OR_EQUAL);
+			PreparedStatement updateStatment = connection.prepareStatement(SQL_DELETE_BY_FILEID_ID_GREATER_OR_EQUAL)
 		) {
 			updateStatment.setLong(1, fileId);
 			updateStatment.setInt(2, trackCount);
@@ -187,7 +187,7 @@ public class MediaTableSubtracks extends MediaTable {
 				SQL_GET_ALL_FILEID_ID_EXTERNALFILE,
 				ResultSet.TYPE_FORWARD_ONLY,
 				ResultSet.CONCUR_UPDATABLE
-			);
+			)
 		) {
 			for (MediaSubtitle subtitleTrack : media.getSubtitlesTracks()) {
 				String externalFile;
@@ -264,7 +264,7 @@ public class MediaTableSubtracks extends MediaTable {
 				for (String externalFileReferenceToRemove : externalFileReferencesToRemove) {
 					LOGGER.trace("Deleting cached external subtitles from database because the file \"{}\" doesn't exist", externalFileReferenceToRemove);
 					try (
-						PreparedStatement ps = connection.prepareStatement(SQL_DELETE_EXTERNALFILE);
+						PreparedStatement ps = connection.prepareStatement(SQL_DELETE_EXTERNALFILE)
 					) {
 						ps.setString(1, sqlQuote(externalFileReferenceToRemove));
 						ps.executeUpdate();

@@ -22,7 +22,6 @@ import java.io.PrintWriter;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import net.pms.Messages;
@@ -59,7 +58,7 @@ public class PlaylistManager {
 		if (FileUtil.isUrl(filenameToAdd)) {
 			relativeEntryPath = filenameToAdd;
 		} else {
-			relativeEntryPath = calculateRelativeEntryPath(Paths.get(filenameToAdd), playlistPath);
+			relativeEntryPath = calculateRelativeEntryPath(Path.of(filenameToAdd), playlistPath);
 		}
 		List<String> playlistEntries = readCurrentPlaylist(playlistPath);
 		if (isEntryAlreadyInPlaylist(filenameToAdd, relativeEntryPath, playlistEntries)) {
@@ -87,7 +86,7 @@ public class PlaylistManager {
 		if (FileUtil.isUrl(filenameToRemove)) {
 			relativePath = filenameToRemove;
 		} else {
-			relativePath = calculateRelativeEntryPath(Paths.get(filenameToRemove), playlistPath);
+			relativePath = calculateRelativeEntryPath(Path.of(filenameToRemove), playlistPath);
 		}
 
 		if (playlistFolder.deleteEntry(filenameToRemove) || playlistFolder.deleteEntry(relativePath)) {

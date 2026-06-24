@@ -18,6 +18,7 @@ package net.pms.swing.components;
 
 import java.awt.Graphics;
 import java.awt.event.ActionEvent;
+import java.io.Serial;
 import javax.swing.JLabel;
 import javax.swing.Timer;
 
@@ -25,6 +26,7 @@ import javax.swing.Timer;
 // wider than a specified maximum.
 public class MarqueeLabel extends JLabel {
 
+	@Serial
 	private static final long serialVersionUID = 8600355251271220610L;
 	private int speed, spacer, dir, maxWidth, interval = 33;
 	private Timer timer = null;

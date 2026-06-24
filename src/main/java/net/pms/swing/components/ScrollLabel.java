@@ -17,6 +17,7 @@
 package net.pms.swing.components;
 
 import java.awt.event.ActionEvent;
+import java.io.Serial;
 import javax.swing.JLabel;
 import javax.swing.Timer;
 
@@ -26,6 +27,7 @@ import javax.swing.Timer;
  */
 public class ScrollLabel extends JLabel {
 
+	@Serial
 	private static final long serialVersionUID = 1834361616111946511L;
 	String text;
 

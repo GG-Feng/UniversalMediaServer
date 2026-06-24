@@ -759,17 +759,22 @@ public class SharedContentTab implements SharedContentListener {
 
 				int result = JOptionPane.showConfirmDialog(null, addNewSharedContentPanel, Messages.getGuiString("AddNewWebContent"), JOptionPane.OK_CANCEL_OPTION);
 				if (result == JOptionPane.OK_OPTION) {
-					if (sharedContent instanceof VirtualFolderContent virtualFolder) {
-						virtualFolder.setName(newEntryName.getText());
-						virtualFolder.setParent(newEntryFolders.getText());
-					} else if (sharedContent instanceof StreamContent stream) {
-						stream.setName(newEntryName.getText());
-						stream.setParent(newEntryFolders.getText());
-						stream.setUri(newEntrySource.getText());
-					} else if (sharedContent instanceof FeedContent feed) {
-						feed.setName(newEntryName.getText());
-						feed.setParent(newEntryFolders.getText());
-						feed.setUri(newEntrySource.getText());
+					switch (sharedContent) {
+						case VirtualFolderContent virtualFolder -> {
+							virtualFolder.setName(newEntryName.getText());
+							virtualFolder.setParent(newEntryFolders.getText());
+						}
+						case StreamContent stream -> {
+							stream.setName(newEntryName.getText());
+							stream.setParent(newEntryFolders.getText());
+							stream.setUri(newEntrySource.getText());
+						}
+						case FeedContent feed -> {
+							feed.setName(newEntryName.getText());
+							feed.setParent(newEntryFolders.getText());
+							feed.setUri(newEntrySource.getText());
+						}
+						case null, default -> {}
 					}
 					SharedContentConfiguration.updateSharedContent(sharedContentArray, true);
 				}

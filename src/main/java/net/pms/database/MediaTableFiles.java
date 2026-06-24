@@ -27,7 +27,6 @@ import java.io.ObjectOutputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
@@ -742,12 +741,12 @@ public class MediaTableFiles extends MediaTable {
 	public static MediaInfo getMediaInfo(final Connection connection, String filename, long modified) throws IOException, SQLException {
 		MediaInfo media = null;
 		try (
-			PreparedStatement stmt = connection.prepareStatement(SQL_GET_ALL_FILENAME_MODIFIED);
+			PreparedStatement stmt = connection.prepareStatement(SQL_GET_ALL_FILENAME_MODIFIED)
 		) {
 			stmt.setString(1, filename);
 			stmt.setTimestamp(2, new Timestamp(modified));
 			try (
-				ResultSet rs = stmt.executeQuery();
+				ResultSet rs = stmt.executeQuery()
 			) {
 				if (rs.next()) {
 					media = new MediaInfo();
@@ -1138,7 +1137,7 @@ public class MediaTableFiles extends MediaTable {
 		MediaTableContainerFiles.deleteEntry(connection, fileId);
 		try {
 			try (
-				PreparedStatement ps = connection.prepareStatement(SQL_DELETE_BY_ID);
+				PreparedStatement ps = connection.prepareStatement(SQL_DELETE_BY_ID)
 			) {
 				ps.setLong(1, fileId);
 				ps.executeUpdate();
@@ -1152,7 +1151,7 @@ public class MediaTableFiles extends MediaTable {
 	public static void updateThumbnailId(final Connection connection, long fileId, Long thumbId, String thumbnailSource) {
 		try {
 			try (
-				PreparedStatement ps = connection.prepareStatement(SQL_UPDATE_THUMBID_BY_ID);
+				PreparedStatement ps = connection.prepareStatement(SQL_UPDATE_THUMBID_BY_ID)
 			) {
 				ps.setLong(1, thumbId);
 				ps.setString(2, thumbnailSource);
@@ -1169,7 +1168,7 @@ public class MediaTableFiles extends MediaTable {
 	public static void resetLocalizedThumbnail(final Connection connection) {
 		try {
 			try (
-				PreparedStatement ps = connection.prepareStatement(SQL_UPDATE_THUMB_SRC_LOC);
+				PreparedStatement ps = connection.prepareStatement(SQL_UPDATE_THUMB_SRC_LOC)
 			) {
 				ps.setString(1, ThumbnailSource.TMDB.toString());
 				ps.setString(2, ThumbnailSource.TMDB_LOC.toString());
@@ -1242,7 +1241,7 @@ public class MediaTableFiles extends MediaTable {
 
 					// load all shared content from SHARED.conf. This gives us a full list including those on disconnected drives.
 					try {
-						Path sharedConfFilePath = Paths.get(CONFIGURATION.getSharedConfPath());
+						Path sharedConfFilePath = Path.of(CONFIGURATION.getSharedConfPath());
 						if (Files.exists(sharedConfFilePath)) {
 							String sharedFoldersJsonString = Files.readString(sharedConfFilePath, StandardCharsets.UTF_8);
 							allSharedFoldersInUserConf = GSON.fromJson(sharedFoldersJsonString, SharedContentArray.class);
@@ -1390,7 +1389,7 @@ public class MediaTableFiles extends MediaTable {
 		try (PreparedStatement ps = connection.prepareStatement(SQL_GET_FILENAME_LIKE)) {
 			ps.setString(1, fullPathToFolder);
 			try (
-				ResultSet rs = ps.executeQuery();
+				ResultSet rs = ps.executeQuery()
 			) {
 				while (rs.next()) {
 					result.add(rs.getString(COL_FILENAME));
@@ -1416,7 +1415,7 @@ public class MediaTableFiles extends MediaTable {
 				LOGGER.trace("Searching " + TABLE_NAME + " with \"{}\"", ps);
 			}
 			try (
-				ResultSet rs = ps.executeQuery();
+				ResultSet rs = ps.executeQuery()
 			) {
 				if (rs.next()) {
 					return ThumbnailStore.getThumbnail(rs.getLong(TABLE_COL_THUMBID));
@@ -1437,7 +1436,7 @@ public class MediaTableFiles extends MediaTable {
 		try {
 			try (
 				PreparedStatement ps = connection.prepareStatement(psSql);
-				ResultSet rs = ps.executeQuery();
+				ResultSet rs = ps.executeQuery()
 			) {
 				while (rs.next()) {
 					String filename = rs.getString(COL_FILENAME);

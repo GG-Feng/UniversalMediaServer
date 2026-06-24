@@ -28,7 +28,6 @@ import java.nio.charset.Charset;
 import java.nio.file.Files;
 import java.nio.file.LinkOption;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.nio.file.StandardOpenOption;
 import java.nio.file.attribute.PosixFileAttributes;
@@ -79,7 +78,7 @@ public class FreedesktopTrash {
 
 	private static Path getVerifiedPath(String location) {
 		if (location != null && !location.trim().isEmpty()) {
-			Path path = Paths.get(location);
+			Path path = Path.of(location);
 			if (Files.exists(path)) {
 				return path.toAbsolutePath();
 			}
@@ -99,7 +98,7 @@ public class FreedesktopTrash {
 				}
 			}
 			// Make a copy so we don't have to hold the lock
-			return Paths.get(homeFolder.toString());
+			return Path.of(homeFolder.toString());
 		}
 	}
 
@@ -160,10 +159,10 @@ public class FreedesktopTrash {
 			if (pathMountPoint.equals(homeMountPoint)) {
 				// The file is on the same partition as the home folder,
 				// use home folder Trash
-				trashFolder = Paths.get(folder.toString(), ".Trash");
+				trashFolder = Path.of(folder.toString(), ".Trash");
 				if (!Files.exists(trashFolder)) {
 					// This is outside specification but follows convention
-					trashFolder = Paths.get(folder.toString(), ".local/share/Trash");
+					trashFolder = Path.of(folder.toString(), ".local/share/Trash");
 				}
 				if (verifyTrashFolder(trashFolder, true)) {
 					return trashFolder;
@@ -175,14 +174,14 @@ public class FreedesktopTrash {
 
 		// The file is on a different partition than the home folder
 		// or no home folder was found, look for $topdir/.Trash.
-		trashFolder = Paths.get(pathMountPoint.getFolder(), ".Trash");
+		trashFolder = Path.of(pathMountPoint.getFolder(), ".Trash");
 		if (Files.exists(trashFolder, LinkOption.NOFOLLOW_LINKS)) {
 			if (!Files.isSymbolicLink(trashFolder)) {
 				try {
 					if (isUnixStickyBit(trashFolder)) {
 						if (verifyTrashFolder(trashFolder, false)) {
 							try {
-								trashFolder = Paths.get(trashFolder.toString(), String.valueOf(getUnixUID()));
+								trashFolder = Path.of(trashFolder.toString(), String.valueOf(getUnixUID()));
 								if (verifyTrashFolder(trashFolder, true)) {
 									return trashFolder;
 								} else {
@@ -209,7 +208,7 @@ public class FreedesktopTrash {
 
 		// $topdir/.Trash not found, looking for $topdir/.Trash-$uid
 		try {
-			trashFolder = Paths.get(pathMountPoint.getFolder(), ".Trash-" + getUnixUID());
+			trashFolder = Path.of(pathMountPoint.getFolder(), ".Trash-" + getUnixUID());
 		} catch (IOException e) {
 			throw new IOException("Could not determine user id while resolving trash folder: " + e.getMessage(), e);
 		}
@@ -223,7 +222,7 @@ public class FreedesktopTrash {
 
 	private static boolean verifyTrashStructure(Path trashPath) {
 		String trashLocation = trashPath.toAbsolutePath().toString();
-		return verifyTrashFolder(Paths.get(trashLocation, INFO), true) && verifyTrashFolder(Paths.get(trashLocation, FILES), true);
+		return verifyTrashFolder(Path.of(trashLocation, INFO), true) && verifyTrashFolder(Path.of(trashLocation, FILES), true);
 	}
 
 	private static void moveToTrash(Path path) throws InvalidFileSystemException, IOException {

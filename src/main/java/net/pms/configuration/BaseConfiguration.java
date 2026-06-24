@@ -71,7 +71,7 @@ public abstract class BaseConfiguration {
 
 	public List<String> getStringList(String key, String def) {
 		List<String> result = configurationReader.getStringList(key, def);
-		if (result.size() == 1 && result.get(0).equalsIgnoreCase(EMPTY_LIST_VALUE)) {
+		if (result.size() == 1 && result.getFirst().equalsIgnoreCase(EMPTY_LIST_VALUE)) {
 			return new ArrayList<>();
 		}
 		return result;

@@ -767,7 +767,7 @@ public class TsMuxeRVideo extends Engine {
 			if (output.getExitCode() == 0) {
 				if (!output.getOutput().isEmpty()) {
 					Pattern pattern = Pattern.compile("tsMuxeR\\.\\s+Version\\s(\\S+)\\s+", Pattern.CASE_INSENSITIVE);
-					Matcher matcher = pattern.matcher(output.getOutput().get(0));
+					Matcher matcher = pattern.matcher(output.getOutput().getFirst());
 					if (matcher.find() && isNotBlank(matcher.group(1))) {
 						result.version(new Version(matcher.group(1)));
 					}

@@ -16,6 +16,7 @@
  */
 package net.pms.dlna.protocolinfo;
 
+import java.io.Serial;
 import java.util.ArrayList;
 import java.util.List;
 import net.pms.dlna.protocolinfo.ProtocolInfoAttributeName.KnownProtocolInfoAttributeName;
@@ -30,6 +31,7 @@ import org.apache.commons.lang3.StringUtils;
  */
 public class DLNAOrgFlags implements ProtocolInfoAttribute {
 
+	@Serial
 	private static final long serialVersionUID = 1L;
 
 	/** The first/most significant bits/flags. */

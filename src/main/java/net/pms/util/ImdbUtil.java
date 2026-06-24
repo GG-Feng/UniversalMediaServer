@@ -140,7 +140,7 @@ public class ImdbUtil {
 							// Sort by score
 							Collections.sort(candidatesList, (Entry<Path, Double> o1, Entry<Path, Double> o2) -> o2.getValue().compareTo(o1.getValue()));
 						}
-						nfoFile = candidatesList.get(0).getKey();
+						nfoFile = candidatesList.getFirst().getKey();
 					}
 				} catch (IOException e) {
 					LOGGER.error(

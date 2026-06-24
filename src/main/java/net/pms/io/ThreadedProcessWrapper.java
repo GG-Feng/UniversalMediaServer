@@ -19,7 +19,6 @@ package net.pms.io;
 import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.Callable;
@@ -459,15 +458,15 @@ public class ThreadedProcessWrapper<C extends ProcessWrapperConsumer<R, T>, R ex
 			throw new IllegalArgumentException("command can't be null or empty");
 		}
 		final String executableName;
-		if (StringUtils.isNotBlank(command.get(0))) {
-			Path executable = Paths.get(command.get(0)).getFileName();
+		if (StringUtils.isNotBlank(command.getFirst())) {
+			Path executable = Path.of(command.getFirst()).getFileName();
 			if (executable != null) {
 				executableName = executable.toString();
 			} else {
-				executableName = command.get(0);
+				executableName = command.getFirst();
 			}
 		} else {
-			executableName = command.get(0);
+			executableName = command.getFirst();
 		}
 		final int threadId = PROCESS_COUNTER.getAndIncrement();
 

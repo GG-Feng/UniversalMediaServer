@@ -784,65 +784,27 @@ public class MediaVideo extends MediaLang implements Cloneable {
 			return null;
 		}
 
-		switch (multiViewLayout.toLowerCase()) {
-			case "overunderrt", "oulf", "top-bottom (left eye first)" -> {
-				return Mode3D.ABL;
-			}
-			case "ourf", "top-bottom (right eye first)" -> {
-				return Mode3D.ABR;
-			}
-			case "sbslf", "side by side (left eye first)" -> {
-				return Mode3D.SBSL;
-			}
-			case "sbsrf", "side by side (right eye first)" -> {
-				return Mode3D.SBSR;
-			}
-			case "half top-bottom (left eye first)" -> {
-				return Mode3D.AB2L;
-			}
-			case "half side by side (left eye first)" -> {
-				return Mode3D.SBS2L;
-			}
-			case "arcg" -> {
-				return Mode3D.ARCG;
-			}
-			case "arch" -> {
-				return Mode3D.ARCH;
-			}
-			case "arcc" -> {
-				return Mode3D.ARCC;
-			}
-			case "arcd" -> {
-				return Mode3D.ARCD;
-			}
-			case "agmg" -> {
-				return Mode3D.AGMG;
-			}
-			case "agmh" -> {
-				return Mode3D.AGMH;
-			}
-			case "agmc" -> {
-				return Mode3D.AGMC;
-			}
-			case "agmd" -> {
-				return Mode3D.AGMD;
-			}
-			case "aybg" -> {
-				return Mode3D.AYBG;
-			}
-			case "aybh" -> {
-				return Mode3D.AYBH;
-			}
-			case "aybc" -> {
-				return Mode3D.AYBC;
-			}
-			case "aybd" -> {
-				return Mode3D.AYBD;
-			}
-			default -> {
-				return null;
-			}
-		}
+		return switch (multiViewLayout.toLowerCase()) {
+			case "overunderrt", "oulf", "top-bottom (left eye first)" -> Mode3D.ABL;
+			case "ourf", "top-bottom (right eye first)" -> Mode3D.ABR;
+			case "sbslf", "side by side (left eye first)" -> Mode3D.SBSL;
+			case "sbsrf", "side by side (right eye first)" -> Mode3D.SBSR;
+			case "half top-bottom (left eye first)" -> Mode3D.AB2L;
+			case "half side by side (left eye first)" -> Mode3D.SBS2L;
+			case "arcg" -> Mode3D.ARCG;
+			case "arch" -> Mode3D.ARCH;
+			case "arcc" -> Mode3D.ARCC;
+			case "arcd" -> Mode3D.ARCD;
+			case "agmg" -> Mode3D.AGMG;
+			case "agmh" -> Mode3D.AGMH;
+			case "agmc" -> Mode3D.AGMC;
+			case "agmd" -> Mode3D.AGMD;
+			case "aybg" -> Mode3D.AYBG;
+			case "aybh" -> Mode3D.AYBH;
+			case "aybc" -> Mode3D.AYBC;
+			case "aybd" -> Mode3D.AYBD;
+			default -> null;
+		};
 	}
 
 	public JsonObject toJson() {

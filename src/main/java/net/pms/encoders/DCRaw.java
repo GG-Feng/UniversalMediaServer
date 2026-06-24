@@ -160,7 +160,7 @@ public class DCRaw extends ImageEngine {
 		List<String> results = pw.getResults();
 
 		if (bytes == null || bytes.length == 0) {
-			if (!results.isEmpty() && results.get(0).startsWith("Cannot decode file")) {
+			if (!results.isEmpty() && results.getFirst().startsWith("Cannot decode file")) {
 				LOGGER.warn("DCRaw could not decode image \"{}\"", fileName);
 			} else if (!results.isEmpty()) {
 				LOGGER.debug("DCRaw failed to decode image \"{}\": {}", fileName, StringUtils.join(results, "\n"));
@@ -233,8 +233,8 @@ public class DCRaw extends ImageEngine {
 					LOGGER.debug("Couldn't find Exif orientation in the thumbnail extracted from \"{}\"", fileName);
 				}
 			}
-			ExifOrientation imageOrientation = imageInfo instanceof ExifInfo ?
-				((ExifInfo) imageInfo).getOriginalExifOrientation() : null;
+			ExifOrientation imageOrientation = imageInfo instanceof ExifInfo ei ?
+				ei.getOriginalExifOrientation() : null;
 
 			// There might be required to impose specific rules depending on the (RAW) format here
 
@@ -290,7 +290,7 @@ public class DCRaw extends ImageEngine {
 			}
 		}
 
-		if (bytes.length == 0 || !results.isEmpty() && results.get(0).contains("has no thumbnail")) {
+		if (bytes.length == 0 || !results.isEmpty() && results.getFirst().contains("has no thumbnail")) {
 			// No embedded thumbnail retrieved, generate thumbnail from the actual file
 			if (trace) {
 				LOGGER.trace(
@@ -349,7 +349,7 @@ public class DCRaw extends ImageEngine {
 				LOGGER.debug("\"{}\" failed with error: {}", executableInfo.getPath(), output.getError().getMessage());
 				return result.build();
 			}
-			if (!output.getOutput().isEmpty() && StringUtils.isBlank(output.getOutput().get(0))) {
+			if (!output.getOutput().isEmpty() && StringUtils.isBlank(output.getOutput().getFirst())) {
 				if (output.getOutput().size() > 1) {
 					Pattern pattern = Pattern.compile("decoder\\s\"dcraw\"\\s(\\S+)", Pattern.CASE_INSENSITIVE);
 					Matcher matcher = pattern.matcher(output.getOutput().get(1));
@@ -360,7 +360,7 @@ public class DCRaw extends ImageEngine {
 				result.available(Boolean.TRUE);
 			} else if (!output.getOutput().isEmpty()) {
 				result.errorType(ExecutableErrorType.GENERAL);
-				result.errorText(String.format(Messages.getString("TranscodingEngineXNotAvailable"), this) + " \n" + output.getOutput().get(0));
+				result.errorText(String.format(Messages.getString("TranscodingEngineXNotAvailable"), this) + " \n" + output.getOutput().getFirst());
 				result.available(Boolean.FALSE);
 			} else {
 				NTStatus ntStatus = Platform.isWindows() ? NTStatus.typeOf(output.getExitCode()) : null;

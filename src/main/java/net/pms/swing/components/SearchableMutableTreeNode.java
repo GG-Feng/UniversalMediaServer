@@ -16,11 +16,13 @@
  */
 package net.pms.swing.components;
 
+import java.io.Serial;
 import javax.swing.tree.DefaultMutableTreeNode;
 import javax.swing.tree.TreeNode;
 
 public class SearchableMutableTreeNode extends DefaultMutableTreeNode {
 
+	@Serial
 	private static final long serialVersionUID = 8466944555448955118L;
 
 	public SearchableMutableTreeNode(String nodeName) {

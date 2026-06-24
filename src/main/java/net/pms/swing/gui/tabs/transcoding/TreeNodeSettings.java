@@ -21,6 +21,7 @@ import com.jgoodies.forms.layout.CellConstraints;
 import com.jgoodies.forms.layout.FormLayout;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.io.Serial;
 import javax.swing.ImageIcon;
 import javax.swing.JComponent;
 import javax.swing.JLabel;
@@ -36,6 +37,7 @@ import net.pms.util.StringUtil;
 
 public class TreeNodeSettings extends DefaultMutableTreeNode {
 
+	@Serial
 	private static final long serialVersionUID = -337606760204027449L;
 	private static final String ICON_ENGINE_WARNING = (SwingUtil.HDPI_AWARE ? "icon-engine-warning.svg" : "icon-status-warning.png");
 

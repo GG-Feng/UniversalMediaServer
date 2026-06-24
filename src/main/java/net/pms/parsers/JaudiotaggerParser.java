@@ -233,7 +233,7 @@ public class JaudiotaggerParser {
 	private static DLNAThumbnail getThumbnail(MediaInfo media, Tag t) {
 		if (t != null) {
 			if (!t.getArtworkList().isEmpty()) {
-				byte[] cover = t.getArtworkList().get(0).getBinaryData();
+				byte[] cover = t.getArtworkList().getFirst().getBinaryData();
 				if (cover != null && cover.length > 0) {
 					try {
 						DLNAThumbnail thumbnail = DLNAThumbnail.toThumbnail(

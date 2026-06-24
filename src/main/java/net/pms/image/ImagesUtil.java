@@ -1242,8 +1242,12 @@ public class ImagesUtil {
 					LOGGER.trace("Image conversion DLNA compliance check: The source image is compliant");
 				} else {
 					LOGGER.trace(
-						"Image conversion DLNA compliance check for {}: " +
-						"The source image colors are {}, format is {} and resolution ({} x {}) is {}.\nFailures:\n  {}",
+						"""
+						Image conversion DLNA compliance check for {}: \
+						The source image colors are {}, format is {} and resolution ({} x {}) is {}.
+						Failures:
+						  {}\
+						""",
 						outputProfile,
 						complianceResult.isColorsCorrect() ? "compliant" : "non-compliant",
 						complianceResult.isFormatCorrect() ? "compliant" : "non-compliant",

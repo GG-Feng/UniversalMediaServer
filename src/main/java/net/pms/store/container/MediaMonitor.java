@@ -18,7 +18,7 @@ package net.pms.store.container;
 
 import java.io.*;
 import java.nio.file.Files;
-import java.nio.file.Paths;
+import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.sql.Connection;
 import java.util.HashMap;
@@ -248,13 +248,13 @@ public class MediaMonitor extends LocalizedStoreContainer {
 						String newPathToFile = newDirectory + newFilename;
 						try {
 							fileWillMove(fullPathToFile, newPathToFile);
-							Files.move(Paths.get(playedFile.getAbsolutePath()), Paths.get(newPathToFile), StandardCopyOption.REPLACE_EXISTING);
+							Files.move(Path.of(playedFile.getAbsolutePath()), Path.of(newPathToFile), StandardCopyOption.REPLACE_EXISTING);
 							LOGGER.info("Moved {} because it has been fully played", newFilename);
 						} catch (IOException e) {
 							LOGGER.debug("Moving {} failed, trying again in 3 seconds: {}", newFilename, e.getMessage());
 							try {
 								Thread.sleep(3000);
-								Files.move(Paths.get(playedFile.getAbsolutePath()), Paths.get(newPathToFile), StandardCopyOption.REPLACE_EXISTING);
+								Files.move(Path.of(playedFile.getAbsolutePath()), Path.of(newPathToFile), StandardCopyOption.REPLACE_EXISTING);
 								LOGGER.info("Moved {} because it has been fully played", newFilename);
 							} catch (InterruptedException e2) {
 								LOGGER.debug("Abandoning moving of {} because the thread was interrupted, probably due to program shutdown: {}", newFilename, e2.getMessage());

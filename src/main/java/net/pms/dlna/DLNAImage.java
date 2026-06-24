@@ -21,6 +21,7 @@ import java.awt.image.BufferedImage;
 import java.awt.image.ColorModel;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.Serial;
 import java.util.List;
 import net.pms.dlna.DLNAImageProfile.DLNAComplianceResult;
 import net.pms.image.Image;
@@ -44,6 +45,7 @@ import org.slf4j.LoggerFactory;
  */
 public class DLNAImage extends Image {
 
+	@Serial
 	private static final long serialVersionUID = 1L;
 	private static final Logger LOGGER = LoggerFactory.getLogger(DLNAImage.class);
 

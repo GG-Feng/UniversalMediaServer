@@ -244,8 +244,8 @@ public class LoggingTest {
 		LoggingConfig.setConsoleFilter();
 		List<Filter<ILoggingEvent>> filterList = consoleAppender.getCopyOfAttachedFiltersList();
 		assertEquals(filterList.size(), 1, "NumberOfConsoleFilters");
-		assertTrue(filterList.get(0) instanceof ThresholdFilter, "ConsoleFilterIsThresholdFilter");
-		ThresholdFilter thresholdFilter = (ThresholdFilter) filterList.get(0);
+		assertTrue(filterList.getFirst() instanceof ThresholdFilter, "ConsoleFilterIsThresholdFilter");
+		ThresholdFilter thresholdFilter = (ThresholdFilter) filterList.getFirst();
 		Field field = thresholdFilter.getClass().getDeclaredField("level");
 		field.setAccessible(true);
 		assertEquals(field.get(thresholdFilter), Level.WARN, "ConsoleFilterLevel");
@@ -253,8 +253,8 @@ public class LoggingTest {
 		LoggingConfig.setConsoleFilter();
 		filterList = consoleAppender.getCopyOfAttachedFiltersList();
 		assertEquals(filterList.size(), 1, "NumberOfConsoleFilters");
-		assertTrue(filterList.get(0) instanceof ThresholdFilter, "ConsoleFilterIsThresholdFilter");
-		thresholdFilter = (ThresholdFilter) filterList.get(0);
+		assertTrue(filterList.getFirst() instanceof ThresholdFilter, "ConsoleFilterIsThresholdFilter");
+		thresholdFilter = (ThresholdFilter) filterList.getFirst();
 		field = thresholdFilter.getClass().getDeclaredField("level");
 		field.setAccessible(true);
 		assertEquals(field.get(thresholdFilter), Level.TRACE, "ConsoleFilterLevel");
@@ -274,8 +274,8 @@ public class LoggingTest {
 		LoggingConfig.setTracesFilter();
 		filterList = guiAppender.getCopyOfAttachedFiltersList();
 		assertEquals(filterList.size(), 1, "NumberOfTracesFilters");
-		assertTrue(filterList.get(0) instanceof ThresholdFilter, "TracesFilterIsThresholdFilter");
-		thresholdFilter = (ThresholdFilter) filterList.get(0);
+		assertTrue(filterList.getFirst() instanceof ThresholdFilter, "TracesFilterIsThresholdFilter");
+		thresholdFilter = (ThresholdFilter) filterList.getFirst();
 		field = thresholdFilter.getClass().getDeclaredField("level");
 		field.setAccessible(true);
 		assertEquals(field.get(thresholdFilter), Level.WARN, "TracesFilterLevel");
@@ -283,8 +283,8 @@ public class LoggingTest {
 		LoggingConfig.setTracesFilter();
 		filterList = guiAppender.getCopyOfAttachedFiltersList();
 		assertEquals(filterList.size(), 1, "NumberOfTracesFilters");
-		assertTrue(filterList.get(0) instanceof ThresholdFilter, "TracesFilterIsThresholdFilter");
-		thresholdFilter = (ThresholdFilter) filterList.get(0);
+		assertTrue(filterList.getFirst() instanceof ThresholdFilter, "TracesFilterIsThresholdFilter");
+		thresholdFilter = (ThresholdFilter) filterList.getFirst();
 		field = thresholdFilter.getClass().getDeclaredField("level");
 		field.setAccessible(true);
 		assertEquals(field.get(thresholdFilter), Level.TRACE, "TracesFilterLevel");

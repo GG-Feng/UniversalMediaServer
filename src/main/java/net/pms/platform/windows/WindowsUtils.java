@@ -37,7 +37,6 @@ import java.nio.charset.UnsupportedCharsetException;
 import java.nio.file.Files;
 import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -498,7 +497,7 @@ public class WindowsUtils extends PlatformUtils {
 					return;
 				}
 			}
-			vlcPath = Paths.get(Advapi32Util.registryGetStringValue(WinReg.HKEY_LOCAL_MACHINE, key, ""));
+			vlcPath = Path.of(Advapi32Util.registryGetStringValue(WinReg.HKEY_LOCAL_MACHINE, key, ""));
 			vlcVersion = new Version(Advapi32Util.registryGetStringValue(WinReg.HKEY_LOCAL_MACHINE, key, "Version"));
 		} catch (InvalidPathException | Win32Exception e) {
 			LOGGER.debug("Could not get VLC information from Windows registry: {}", e.getMessage());
@@ -567,9 +566,9 @@ public class WindowsUtils extends PlatformUtils {
 
 	private static Path findPsPing() {
 		// PsPing
-		Path tmpPsPing = FileUtil.findExecutableInOSPath(Paths.get("psping64.exe"));
+		Path tmpPsPing = FileUtil.findExecutableInOSPath(Path.of("psping64.exe"));
 		if (tmpPsPing == null) {
-			tmpPsPing = FileUtil.findExecutableInOSPath(Paths.get("psping.exe"));
+			tmpPsPing = FileUtil.findExecutableInOSPath(Path.of("psping.exe"));
 		}
 		return tmpPsPing;
 	}
@@ -579,7 +578,7 @@ public class WindowsUtils extends PlatformUtils {
 		try {
 			String folderPath = Shell32Util.getKnownFolderPath(guid);
 			if (StringUtils.isNotBlank(folderPath)) {
-				Path folder = Paths.get(folderPath);
+				Path folder = Path.of(folderPath);
 				try {
 					FilePermissions permissions = new FilePermissions(folder);
 					if (permissions.isBrowsable()) {

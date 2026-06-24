@@ -16,10 +16,12 @@
  */
 package net.pms.swing.components;
 
+import java.io.Serial;
 import javax.swing.Icon;
 import javax.swing.JButton;
 
 public class CustomJButton extends JButton {
+	@Serial
 	private static final long serialVersionUID = -528428545289132331L;
 
 	public CustomJButton() {

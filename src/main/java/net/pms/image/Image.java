@@ -23,6 +23,7 @@ import java.awt.image.BufferedImage;
 import java.awt.image.ColorModel;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.Serial;
 import java.io.Serializable;
 import net.pms.dlna.DLNAImageProfile;
 import net.pms.image.ImagesUtil.ScaleType;
@@ -39,6 +40,7 @@ import org.slf4j.LoggerFactory;
  */
 public class Image implements Serializable {
 
+	@Serial
 	private static final long serialVersionUID = 6878185988106188499L;
 	private static final Logger LOGGER = LoggerFactory.getLogger(Image.class);
 

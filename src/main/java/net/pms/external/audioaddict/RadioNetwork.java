@@ -61,7 +61,7 @@ public class RadioNetwork {
 	private static int maxResponseSize = 10 * 1024 * 1024; // 10 MB
 
 	private volatile Root networkBatchRoot = null;
-	private volatile LinkedList<String> filters = new LinkedList<>();;
+	private volatile LinkedList<String> filters = new LinkedList<>();
 	private volatile List<AudioAddictChannelDto> channels = null;
 	private volatile List<Integer> favoriteChannelId = null;
 	private volatile Channel[] channelUrls = null;
@@ -137,7 +137,7 @@ public class RadioNetwork {
 						}
 					}
 				}
-			};
+			}
 		};
 		LOGGER.debug("{} : creating read thread ...", network.displayName);
 		EXEC_SERVICE.execute(r);

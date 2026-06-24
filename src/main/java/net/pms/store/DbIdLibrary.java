@@ -100,11 +100,11 @@ public class DbIdLibrary {
 	private VirtualFolderDbId lookupDbIdFolder(DbIdMediaType typeRootFolder) {
 		List<Long> ids = MediaStoreIds.getMediaStoreIdsForName(typeRootFolder.toString());
 		if (ids.size() > 0) {
-			LOGGER.debug("found audio folder with ID {}", ids.get(0));
+			LOGGER.debug("found audio folder with ID {}", ids.getFirst());
 			if (ids.size() > 1) {
 				LOGGER.warn("multiple StoreResource ids exist for: {}", typeRootFolder);
 			}
-			return (VirtualFolderDbId) renderer.getMediaStore().getResource(Long.toString(ids.get(0)));
+			return (VirtualFolderDbId) renderer.getMediaStore().getResource(Long.toString(ids.getFirst()));
 		}
 		return null;
 	}

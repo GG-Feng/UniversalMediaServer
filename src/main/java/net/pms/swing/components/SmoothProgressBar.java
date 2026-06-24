@@ -16,6 +16,7 @@
  */
 package net.pms.swing.components;
 
+import java.io.Serial;
 import javax.swing.plaf.ProgressBarUI;
 
 /**
@@ -24,6 +25,7 @@ import javax.swing.plaf.ProgressBarUI;
  */
 public class SmoothProgressBar extends CustomUIProgressBar {
 
+	@Serial
 	private static final long serialVersionUID = 4418306779403459913L;
 
 	public SmoothProgressBar(int min, int max) {

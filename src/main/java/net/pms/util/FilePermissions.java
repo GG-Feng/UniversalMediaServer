@@ -567,6 +567,6 @@ public class FilePermissions {
 		FILE,
 
 		/** Is a folder */
-		FOLDER;
+		FOLDER
 	}
 }

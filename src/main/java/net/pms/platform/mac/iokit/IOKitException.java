@@ -17,6 +17,7 @@
 package net.pms.platform.mac.iokit;
 
 import java.io.IOException;
+import java.io.Serial;
 
 
 /**
@@ -25,6 +26,7 @@ import java.io.IOException;
  */
 public class IOKitException extends IOException {
 
+	@Serial
 	private static final long serialVersionUID = 1L;
 
 	/**

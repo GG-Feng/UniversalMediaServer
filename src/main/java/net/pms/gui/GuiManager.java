@@ -109,7 +109,7 @@ public class GuiManager {
 			LOG_BUFFER.add(msg);
 			if (LOG_BUFFER.size() > LOG_BUFFER_SIZE) {
 				needLogFile = true;
-				LOG_BUFFER.remove(0);
+				LOG_BUFFER.removeFirst();
 			}
 		}
 		if (swingFrame != null) {

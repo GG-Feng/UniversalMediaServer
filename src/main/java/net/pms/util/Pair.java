@@ -17,6 +17,7 @@
 package net.pms.util;
 
 import com.google.common.base.Objects;
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.Map;
 
@@ -37,6 +38,7 @@ import java.util.Map;
  */
 public class Pair<K, V> implements Map.Entry<K, V>, Comparable<Pair<K, V>>, Serializable {
 
+	@Serial
 	private static final long serialVersionUID = 1L;
 
 	/** The first {@link Object} */

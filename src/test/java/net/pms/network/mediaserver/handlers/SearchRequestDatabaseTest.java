@@ -253,7 +253,7 @@ public class SearchRequestDatabaseTest {
 		assertEquals(1, results);
 		List<StoreResource> resources = searchRequestHandler.getLibraryResourceFromSQL(RendererConfigurations.getDefaultRenderer());
 		assertEquals(1, resources.size());
-		StoreResource foundResource = resources.get(0);
+		StoreResource foundResource = resources.getFirst();
 		assertEquals("The Dark Side of the Moon", foundResource.getName());
 
 
@@ -282,7 +282,7 @@ public class SearchRequestDatabaseTest {
 		assertEquals(1, results);
 		List<StoreResource> resources = searchRequestHandler.getLibraryResourceFromSQL(RendererConfigurations.getDefaultRenderer());
 		assertEquals(1, resources.size());
-		StoreResource foundResource = resources.get(0);
+		StoreResource foundResource = resources.getFirst();
 		assertEquals("Various Artists", foundResource.getName());
 	}
 
@@ -302,7 +302,7 @@ public class SearchRequestDatabaseTest {
 		assertEquals(1, results);
 		List<StoreResource> resources = searchRequestHandler.getLibraryResourceFromSQL(RendererConfigurations.getDefaultRenderer());
 		assertEquals(1, resources.size());
-		StoreResource foundResource = resources.get(0);
+		StoreResource foundResource = resources.getFirst();
 		assertEquals("Various Artists", foundResource.getName());
 
 		// Fault
@@ -355,7 +355,7 @@ public class SearchRequestDatabaseTest {
 		assertEquals(1, results);
 		List<StoreResource> resources = searchRequestHandler.getLibraryResourceFromSQL(RendererConfigurations.getDefaultRenderer());
 		assertEquals(1, resources.size());
-		StoreResource foundResource = resources.get(0);
+		StoreResource foundResource = resources.getFirst();
 		assertEquals("Discovery", foundResource.getName());
 	}
 
@@ -374,7 +374,7 @@ public class SearchRequestDatabaseTest {
 		assertEquals(1, results);
 		List<StoreResource> resources = searchRequestHandler.getLibraryResourceFromSQL(RendererConfigurations.getDefaultRenderer());
 		assertEquals(1, resources.size());
-		StoreResource foundResource = resources.get(0);
+		StoreResource foundResource = resources.getFirst();
 		assertEquals("Discovery", foundResource.getName());
 
 		// now we search in dir "2". This should not return any result, since the album is in dir "3".
@@ -442,7 +442,7 @@ public class SearchRequestDatabaseTest {
 		assertEquals(1, results);
 		List<StoreResource> resources = searchRequestHandler.getLibraryResourceFromSQL(RendererConfigurations.getDefaultRenderer());
 		assertEquals(1, resources.size());
-		StoreResource foundResource = resources.get(0);
+		StoreResource foundResource = resources.getFirst();
 		assertEquals("Ludwig van Beethoven", foundResource.getName());
 	}
 
@@ -462,7 +462,7 @@ public class SearchRequestDatabaseTest {
 		assertEquals(1, results);
 		List<StoreResource> resources = searchRequestHandler.getLibraryResourceFromSQL(RendererConfigurations.getDefaultRenderer());
 		assertEquals(1, resources.size());
-		StoreResource foundResource = resources.get(0);
+		StoreResource foundResource = resources.getFirst();
 		assertEquals("Ludwig van Beethoven", foundResource.getName());
 
 		// dir 2 has no composer with name Beethoven, so this should return no result.
@@ -491,7 +491,7 @@ public class SearchRequestDatabaseTest {
 		assertEquals(1, results);
 		List<StoreResource> resources = searchRequestHandler.getLibraryResourceFromSQL(RendererConfigurations.getDefaultRenderer());
 		assertEquals(1, resources.size());
-		StoreResource foundResource = resources.get(0);
+		StoreResource foundResource = resources.getFirst();
 		assertEquals("Herbert von Karajan", foundResource.getName());
 	}
 
@@ -511,7 +511,7 @@ public class SearchRequestDatabaseTest {
 		assertEquals(1, results);
 		List<StoreResource> resources = searchRequestHandler.getLibraryResourceFromSQL(RendererConfigurations.getDefaultRenderer());
 		assertEquals(1, resources.size());
-		StoreResource foundResource = resources.get(0);
+		StoreResource foundResource = resources.getFirst();
 		assertEquals("Herbert von Karajan", foundResource.getName());
 
 		sr.setSearchCriteria("upnp:class derivedfrom \"object.container.person.musicArtist\" and upnp:artist[@role=\"Conductor\"] contains \"Karajan\"");
@@ -538,7 +538,7 @@ public class SearchRequestDatabaseTest {
 		assertEquals(1, results);
 		List<StoreResource> resources = searchRequestHandler.getLibraryResourceFromSQL(RendererConfigurations.getDefaultRenderer());
 		assertEquals(1, resources.size());
-		StoreResource foundResource = resources.get(0);
+		StoreResource foundResource = resources.getFirst();
 		assertEquals("Rumours", foundResource.getName());
 	}
 
@@ -554,7 +554,7 @@ public class SearchRequestDatabaseTest {
 		assertEquals(1, results);
 		List<StoreResource> resources = searchRequestHandler.getLibraryResourceFromSQL(RendererConfigurations.getDefaultRenderer());
 		assertEquals(1, resources.size());
-		StoreResource foundResource = resources.get(0);
+		StoreResource foundResource = resources.getFirst();
 		assertEquals("Master of Puppets", foundResource.getName());
 	}
 
@@ -570,7 +570,7 @@ public class SearchRequestDatabaseTest {
 		assertEquals(1, results);
 		List<StoreResource> resources = searchRequestHandler.getLibraryResourceFromSQL(RendererConfigurations.getDefaultRenderer());
 		assertEquals(1, resources.size());
-		StoreResource foundResource = resources.get(0);
+		StoreResource foundResource = resources.getFirst();
 		assertEquals("Jazz.m3u8", foundResource.getName());
 	}
 
@@ -589,7 +589,7 @@ public class SearchRequestDatabaseTest {
 		assertEquals(1, results);
 		List<StoreResource> resources = searchRequestHandler.getLibraryResourceFromSQL(RendererConfigurations.getDefaultRenderer());
 		assertEquals(1, resources.size());
-		StoreResource foundResource = resources.get(0);
+		StoreResource foundResource = resources.getFirst();
 		assertEquals("Jazz.m3u8", foundResource.getName());
 	}
 
@@ -639,7 +639,7 @@ public class SearchRequestDatabaseTest {
 
 		List<StoreResource> resources = searchRequestHandler.getLibraryResourceFromSQL(RendererConfigurations.getDefaultRenderer());
 		assertEquals(1, resources.size());
-		StoreResource foundResource = resources.get(0);
+		StoreResource foundResource = resources.getFirst();
 		assertEquals("search_for_me", foundResource.getName());
 	}
 
@@ -656,7 +656,7 @@ public class SearchRequestDatabaseTest {
 
 		List<StoreResource> resources = searchRequestHandler.getLibraryResourceFromSQL(RendererConfigurations.getDefaultRenderer());
 		assertEquals(1, resources.size());
-		StoreResource foundResource = resources.get(0);
+		StoreResource foundResource = resources.getFirst();
 		assertEquals("search_for_me", foundResource.getName());
 
 		sr.setSearchCriteria("upnp:class = \"object.container.storageFolder\" and dc:title contains \"search_for_me\"");

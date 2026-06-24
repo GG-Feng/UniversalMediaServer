@@ -178,7 +178,7 @@ public enum SubtitleType {
 		if (fileExtensions.isEmpty()) {
 			return "";
 		}
-		return fileExtensions.get(0);
+		return fileExtensions.getFirst();
 	}
 
 	public int getStableIndex() {

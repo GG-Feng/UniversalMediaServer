@@ -23,7 +23,6 @@ import java.io.FileNotFoundException;
 import java.nio.file.Files;
 import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import net.pms.platform.linux.LinuxProgramPaths;
 import net.pms.platform.mac.MacProgramPaths;
 import net.pms.platform.windows.WindowsProgramPaths;
@@ -181,7 +180,7 @@ public abstract class PlatformProgramPaths {
 			subPath = "linux";
 		}
 		PLATFORM_BINARIES_FOLDER = BINARIES_FOLDER.resolve(subPath).toAbsolutePath();
-		Path developmentBinaryFolder = Paths.get("target/bin", subPath);
+		Path developmentBinaryFolder = Path.of("target/bin", subPath);
 		try {
 			FilePermissions permission = new FilePermissions(developmentBinaryFolder);
 			if (permission.isBrowsable()) {
@@ -229,12 +228,12 @@ public abstract class PlatformProgramPaths {
 
 		try {
 			if (StringUtils.isNotBlank(path)) {
-				return Paths.get(path);
+				return Path.of(path);
 			}
 		} catch (InvalidPathException e) {
 			System.err.println("Invalid \"project.binaries.dir\":" + e);
 		}
-		return Paths.get("");
+		return Path.of("");
 	}
 
 	/**

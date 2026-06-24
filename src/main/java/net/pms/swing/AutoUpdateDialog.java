@@ -23,6 +23,7 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.Serial;
 import javax.swing.*;
 import javax.swing.event.ChangeEvent;
 import net.pms.Messages;
@@ -34,6 +35,7 @@ import net.pms.platform.PlatformUtils;
 import net.pms.util.FileUtil;
 
 public class AutoUpdateDialog extends JDialog {
+	@Serial
 	private static final long serialVersionUID = 3809427933990495309L;
 
 	private static AutoUpdateDialog instance;

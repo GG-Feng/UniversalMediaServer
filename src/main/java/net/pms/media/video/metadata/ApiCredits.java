@@ -25,19 +25,19 @@ public class ApiCredits extends  ArrayList<HashMap<String, List<ApiCredit>>> {
 	private static final String CREW = "crew";
 
 	public List<ApiCredit> getCast() {
-		return this.isEmpty() ? this.get(0).get(CAST) : null;
+		return this.isEmpty() ? this.getFirst().get(CAST) : null;
 	}
 
 	public boolean hasCast() {
-		return !this.isEmpty() && this.get(0).containsKey(CAST) && !this.get(0).get(CAST).isEmpty();
+		return !this.isEmpty() && this.getFirst().containsKey(CAST) && !this.getFirst().get(CAST).isEmpty();
 	}
 
 	public List<ApiCredit> getCrew() {
-		return this.isEmpty() ? this.get(0).get(CREW) : null;
+		return this.isEmpty() ? this.getFirst().get(CREW) : null;
 	}
 
 	public boolean hasCrew() {
-		return !this.isEmpty() && this.get(0).containsKey(CREW) && !this.get(0).get(CREW).isEmpty();
+		return !this.isEmpty() && this.getFirst().containsKey(CREW) && !this.getFirst().get(CREW).isEmpty();
 	}
 
 }

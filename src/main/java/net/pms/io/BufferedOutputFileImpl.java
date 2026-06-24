@@ -241,7 +241,7 @@ public class BufferedOutputFileImpl extends OutputStream implements BufferedOutp
 
 		if (!inputStreams.isEmpty()) {
 			try {
-				wai = forcefirst ? inputStreams.get(0) : inputStreams.get(inputStreams.size() - 1);
+				wai = forcefirst ? inputStreams.getFirst() : inputStreams.getLast();
 			} catch (IndexOutOfBoundsException e) {
 				// this should never happen unless there's a concurrency issue,
 				// so log it if it does
@@ -270,7 +270,7 @@ public class BufferedOutputFileImpl extends OutputStream implements BufferedOutp
 				// Ditlew - fixes the above (the above iterator breaks on items getting close, cause they will remove them self from the arraylist)
 				while (!inputStreams.isEmpty()) {
 					try {
-						inputStreams.get(0).close();
+						inputStreams.getFirst().close();
 					} catch (IOException e) {
 						LOGGER.error("Error: ", e);
 					}

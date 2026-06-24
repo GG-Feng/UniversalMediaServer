@@ -509,10 +509,14 @@ public class LuceneSearchRequestHandler extends BaseSearchRequestHandler {
 
 
 	private String getTreeStatement(String subtreeId) {
-		String tree = String.format("WITH RECURSIVE tree(id, name, parent_id, object_type) AS (\n" +
-			"    SELECT id, name, parent_id, object_type FROM STORE_IDS WHERE id = %s\n" +
-			"    UNION ALL\n" + "    SELECT t.id, t.name, t.parent_id, t.object_type FROM STORE_IDS t \n" +
-			"    INNER JOIN tree ON t.parent_id = tree.id\n" + ") ",
+		String tree = String.format("""
+			WITH RECURSIVE tree(id, name, parent_id, object_type) AS (
+			    SELECT id, name, parent_id, object_type FROM STORE_IDS WHERE id = %s
+			    UNION ALL
+			    SELECT t.id, t.name, t.parent_id, t.object_type FROM STORE_IDS t\s
+			    INNER JOIN tree ON t.parent_id = tree.id
+			)\s\
+			""",
 			subtreeId);
 
 		return tree;
@@ -527,11 +531,13 @@ public class LuceneSearchRequestHandler extends BaseSearchRequestHandler {
 	 * @return
 	 */
 	private String getTreeWhereStatement(String tableName, String subtreeId, boolean addAnd) {
-		String tree = String.format(" WHERE EXISTS (\n" +
-			"    SELECT 1 FROM tree \n" +
-			"    WHERE FILENAME like tree.name || '%%%%' ESCAPE ''\n" +
-			")\n" +
-			"AND FT.\"TABLE\" = '%s' ", tableName);
+		String tree = String.format("""
+			 WHERE EXISTS (
+			    SELECT 1 FROM tree\s
+			    WHERE FILENAME like tree.name || '%%%%' ESCAPE ''
+			)
+			AND FT."TABLE" = '%s'\s\
+			""", tableName);
 		if (addAnd) {
 			tree = tree + " AND ";
 		}

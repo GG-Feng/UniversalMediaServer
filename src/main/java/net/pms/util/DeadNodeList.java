@@ -16,6 +16,7 @@
  */
 package net.pms.util;
 
+import java.io.Serial;
 import java.util.ArrayList;
 import java.util.Collection;
 import org.slf4j.Logger;
@@ -34,6 +35,7 @@ import org.w3c.dom.NodeList;
  */
 public class DeadNodeList extends ArrayList<Node> implements NodeList {
 
+	@Serial
 	private static final long serialVersionUID = 1L;
 	private static final Logger LOGGER = LoggerFactory.getLogger(DeadNodeList.class);
 

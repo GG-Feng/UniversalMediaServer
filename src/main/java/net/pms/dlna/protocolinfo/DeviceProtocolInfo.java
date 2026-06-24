@@ -16,6 +16,7 @@
  */
 package net.pms.dlna.protocolinfo;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.Collection;
 import java.util.HashMap;
@@ -42,6 +43,7 @@ import org.slf4j.LoggerFactory;
  */
 public class DeviceProtocolInfo implements Serializable {
 
+	@Serial
 	private static final long serialVersionUID = 1L;
 
 	/** The logger. */
@@ -50,7 +52,7 @@ public class DeviceProtocolInfo implements Serializable {
 	/** The static singleton {@code GetProtocolInfo} {@code Source} identifier */
 	public static final DeviceProtocolInfoSource<DeviceProtocolInfo> GET_PROTOCOLINFO_SOURCE = new GetProtocolInfoType() {
 
-		private static final long serialVersionUID = 1L;
+		@Serial private static final long serialVersionUID = 1L;
 
 		@Override
 		public String getType() {
@@ -61,7 +63,7 @@ public class DeviceProtocolInfo implements Serializable {
 	/** The static singleton {@code GetProtocolInfo} {@code Sink} identifier */
 	public static final DeviceProtocolInfoSource<DeviceProtocolInfo> GET_PROTOCOLINFO_SINK = new GetProtocolInfoType() {
 
-		private static final long serialVersionUID = 1L;
+		@Serial private static final long serialVersionUID = 1L;
 
 		@Override
 		public String getType() {
@@ -928,6 +930,7 @@ public class DeviceProtocolInfo implements Serializable {
 	 */
 	public abstract static class GetProtocolInfoType extends DeviceProtocolInfoSource<DeviceProtocolInfo> {
 
+		@Serial
 		private static final long serialVersionUID = 1L;
 
 		@Override

@@ -183,7 +183,7 @@ public class ITunesLibrary extends LocalizedStoreContainer {
 											individualArtistAllTracksFolder = new LocalizedStoreContainer(renderer, "AllAudioTracks");
 											individualArtistFolder.addChild(individualArtistAllTracksFolder);
 										} else {
-											individualArtistAllTracksFolder = (StoreContainer) individualArtistFolder.getChildren().get(0);
+											individualArtistAllTracksFolder = (StoreContainer) individualArtistFolder.getChildren().getFirst();
 										}
 
 										if (individualArtistAlbumFolder == null) {

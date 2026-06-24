@@ -17,6 +17,7 @@
 package net.pms.util;
 
 import java.io.IOException;
+import java.io.Serial;
 
 
 /**
@@ -26,6 +27,7 @@ import java.io.IOException;
  */
 public class ParseException extends IOException {
 
+	@Serial
 	private static final long serialVersionUID = 1L;
 
 	public ParseException() {

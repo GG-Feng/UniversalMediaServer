@@ -241,7 +241,7 @@ public class RendererItem implements IRendererGuiListener {
 
 	private void playerSetMediaId(String id) {
 		List<StoreResource> resources = renderer.getMediaStore().getResources(id, false);
-		if (!resources.isEmpty() && resources.get(0) instanceof StoreItem item) {
+		if (!resources.isEmpty() && resources.getFirst() instanceof StoreItem item) {
 			renderer.getPlayer().setURI(item.getMediaURL("", true), null);
 		}
 	}
@@ -358,7 +358,7 @@ public class RendererItem implements IRendererGuiListener {
 			JsonArray childrens = new JsonArray();
 			List<StoreResource> resources = renderer.renderer.getMediaStore().getResources(media, true);
 			if (!resources.isEmpty()) {
-				StoreResource parentFromResources = resources.get(0).getParent();
+				StoreResource parentFromResources = resources.getFirst().getParent();
 				if (parentFromResources != null && parentFromResources.isFolder() && !"0".equals(parentFromResources.getResourceId())) {
 					JsonObject parent = new JsonObject();
 					parent.addProperty("value", parentFromResources.getResourceId());

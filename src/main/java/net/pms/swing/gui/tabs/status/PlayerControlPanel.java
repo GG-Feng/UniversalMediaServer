@@ -19,6 +19,7 @@ package net.pms.swing.gui.tabs.status;
 import java.awt.*;
 import java.awt.event.*;
 import java.io.File;
+import java.io.Serial;
 import javax.swing.*;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.DocumentEvent;
@@ -142,7 +143,7 @@ public class PlayerControlPanel extends JPanel {
 
 	public final void addPlayControls(Container parent) {
 		prev = new AbstractAction("", prevIcon) {
-			private static final long serialVersionUID = 1L;
+			@Serial private static final long serialVersionUID = 1L;
 
 			@Override
 			public void actionPerformed(ActionEvent e) {
@@ -151,7 +152,7 @@ public class PlayerControlPanel extends JPanel {
 		};
 		parent.add(new Button(36, prev));
 		rewind = new AbstractAction("", rewIcon) {
-			private static final long serialVersionUID = 1L;
+			@Serial private static final long serialVersionUID = 1L;
 
 			@Override
 			public void actionPerformed(ActionEvent e) {
@@ -160,7 +161,7 @@ public class PlayerControlPanel extends JPanel {
 		};
 		parent.add(new Button(36, rewind));
 		play = new AbstractAction("", playIcon) {
-			private static final long serialVersionUID = 1L;
+			@Serial private static final long serialVersionUID = 1L;
 
 			@Override
 			public void actionPerformed(ActionEvent e) {
@@ -170,7 +171,7 @@ public class PlayerControlPanel extends JPanel {
 		};
 		parent.add(new Button(36, play));
 		stop = new AbstractAction("", stopIcon) {
-			private static final long serialVersionUID = 1L;
+			@Serial private static final long serialVersionUID = 1L;
 
 			@Override
 			public void actionPerformed(ActionEvent e) {
@@ -179,7 +180,7 @@ public class PlayerControlPanel extends JPanel {
 		};
 		parent.add(new Button(36, stop));
 		forward = new AbstractAction("", fwdIcon) {
-			private static final long serialVersionUID = 1L;
+			@Serial private static final long serialVersionUID = 1L;
 
 			@Override
 			public void actionPerformed(ActionEvent e) {
@@ -188,7 +189,7 @@ public class PlayerControlPanel extends JPanel {
 		};
 		parent.add(new Button(36, forward));
 		next = new AbstractAction("", nextIcon) {
-			private static final long serialVersionUID = 1L;
+			@Serial private static final long serialVersionUID = 1L;
 
 			@Override
 			public void actionPerformed(ActionEvent e) {
@@ -200,7 +201,7 @@ public class PlayerControlPanel extends JPanel {
 
 	public final void addStatus(final Container parent) {
 		position = new Button(new AbstractAction("") {
-			private static final long serialVersionUID = 1L;
+			@Serial private static final long serialVersionUID = 1L;
 
 			@Override
 			public void actionPerformed(ActionEvent e) {
@@ -243,7 +244,7 @@ public class PlayerControlPanel extends JPanel {
 		defaults.put("Slider.trackBorder", tb);
 
 		mute = new AbstractAction("", volumeIcon) {
-			private static final long serialVersionUID = 1L;
+			@Serial private static final long serialVersionUID = 1L;
 
 			@Override
 			public void actionPerformed(ActionEvent e) {
@@ -289,7 +290,7 @@ public class PlayerControlPanel extends JPanel {
 
 		parent.add(uris);
 		add = new AbstractAction("", addIcon) {
-			private static final long serialVersionUID = 1L;
+			@Serial private static final long serialVersionUID = 1L;
 
 			@Override
 			public void actionPerformed(ActionEvent e) {
@@ -301,7 +302,7 @@ public class PlayerControlPanel extends JPanel {
 		a.setToolTipText(Messages.getGuiString("AddToPlaylist"));
 		parent.add(a);
 		remove = new AbstractAction("", removeIcon) {
-			private static final long serialVersionUID = 1L;
+			@Serial private static final long serialVersionUID = 1L;
 
 			@Override
 			public void actionPerformed(ActionEvent e) {
@@ -312,7 +313,7 @@ public class PlayerControlPanel extends JPanel {
 		r.setToolTipText(Messages.getGuiString("RemoveFromPlaylist"));
 		parent.add(r);
 		clear = new AbstractAction("", clearIcon) {
-			private static final long serialVersionUID = 1L;
+			@Serial private static final long serialVersionUID = 1L;
 
 			@Override
 			public void actionPerformed(ActionEvent e) {
@@ -323,7 +324,7 @@ public class PlayerControlPanel extends JPanel {
 		c.setToolTipText(Messages.getGuiString("ClearPlaylist"));
 		parent.add(c);
 		parent.add(new Button(new AbstractAction("", MetalIconFactory.getTreeFolderIcon()) {
-			private static final long serialVersionUID = -2826057503405341316L;
+			@Serial private static final long serialVersionUID = -2826057503405341316L;
 
 			@Override
 			public void actionPerformed(ActionEvent e) {
@@ -442,6 +443,7 @@ public class PlayerControlPanel extends JPanel {
 	}
 
 	static class Button extends JButton {
+		@Serial
 		private static final long serialVersionUID = 8649059925768844933L;
 		public Button(Action a) {
 			this(0, a);
@@ -456,6 +458,7 @@ public class PlayerControlPanel extends JPanel {
 	}
 
 	static class Toolbar extends JToolBar {
+		@Serial
 		private static final long serialVersionUID = -657958964967514184L;
 
 		public Toolbar() {

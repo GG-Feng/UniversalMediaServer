@@ -16,6 +16,7 @@
  */
 package net.pms.util;
 
+import java.io.Serial;
 import java.util.Collection;
 import java.util.Comparator;
 import java.util.Map;
@@ -27,6 +28,7 @@ import org.apache.commons.lang3.StringUtils;
  * into a combined string or regex.
  */
 public class SortedHeaderMap extends TreeMap<String, String> {
+	@Serial
 	private static final long serialVersionUID = -5090333053981045429L;
 	/**
 	 * A case-insensitive string comparator

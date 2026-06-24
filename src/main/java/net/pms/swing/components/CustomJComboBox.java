@@ -16,6 +16,7 @@
  */
 package net.pms.swing.components;
 
+import java.io.Serial;
 import java.util.Vector;
 import javax.swing.ComboBoxModel;
 import javax.swing.JComboBox;
@@ -26,6 +27,7 @@ import javax.swing.JComboBox;
 
 public class CustomJComboBox<E> extends JComboBox<E> {
 
+	@Serial
 	private static final long serialVersionUID = -45894969088130959L;
 
 	public CustomJComboBox() {

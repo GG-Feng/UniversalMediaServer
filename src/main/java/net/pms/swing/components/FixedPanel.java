@@ -18,6 +18,7 @@ package net.pms.swing.components;
 
 import java.awt.Component;
 import java.awt.Dimension;
+import java.io.Serial;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.JPanel;
@@ -25,6 +26,7 @@ import javax.swing.JPanel;
 // A fixed-size horizontal content-centering panel.
 public class FixedPanel extends JPanel {
 
+	@Serial
 	private static final long serialVersionUID = 8295684215937548109L;
 
 	public FixedPanel(int w, int h) {

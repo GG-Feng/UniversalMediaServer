@@ -94,7 +94,7 @@ public class AnimatedIcon implements Icon, ActionListener {
 			this.permanentStage = nextStage;
 		}
 
-		timer = new Timer(frames.get(0).lengthMS, this);
+		timer = new Timer(frames.getFirst().lengthMS, this);
 		timer.setRepeats(false);
 		setFrames(frames);
 	}

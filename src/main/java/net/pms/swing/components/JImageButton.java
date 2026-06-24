@@ -16,6 +16,7 @@
  */
 package net.pms.swing.components;
 
+import java.io.Serial;
 import javax.swing.BorderFactory;
 import javax.swing.Icon;
 import javax.swing.JButton;
@@ -26,6 +27,7 @@ import net.pms.util.FileUtil;
 
 public class JImageButton extends JButton implements AnimatedIconCallback {
 
+	@Serial
 	private static final long serialVersionUID = 8120596501408171329L;
 
 	public JImageButton(String text, String iconName) {

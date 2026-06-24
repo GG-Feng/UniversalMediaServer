@@ -36,7 +36,7 @@ public class UmsRemoteClientInfo extends RemoteClientInfo {
 	public static Renderer toRenderer(RemoteClientInfo info) {
 		Map<String, String> headers = new HashMap<>();
 		for (Entry<String, List<String>> header : info.getRequestHeaders().entrySet()) {
-			headers.put(header.getKey(), header.getValue().get(0));
+			headers.put(header.getKey(), header.getValue().getFirst());
 		}
 		return ConnectedRenderers.getRenderer(info.getRemoteAddress(), info.getRequestUserAgent(), headers.entrySet());
 	}

@@ -80,7 +80,7 @@ public class UmsPlaylist extends StoreContainer {
 		if (maxSize > 0 && list.size() == maxSize) {
 			list.remove(maxSize - 1);
 		}
-		list.add(0, res1);
+		list.addFirst(res1);
 		update();
 	}
 

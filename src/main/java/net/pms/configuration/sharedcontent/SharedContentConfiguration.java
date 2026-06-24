@@ -29,7 +29,6 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import net.pms.PMS;
@@ -243,7 +242,7 @@ public class SharedContentConfiguration {
 	 */
 	private static synchronized void readAllConfigurations() {
 		try {
-			Path sharedConfFilePath = Paths.get(CONFIGURATION.getSharedConfPath());
+			Path sharedConfFilePath = Path.of(CONFIGURATION.getSharedConfPath());
 			if (Files.exists(sharedConfFilePath)) {
 				LOGGER.info("Getting shared content from configuration file : " + sharedConfFilePath);
 				String json = Files.readString(sharedConfFilePath, StandardCharsets.UTF_8);
@@ -277,7 +276,7 @@ public class SharedContentConfiguration {
 
 	private static synchronized SharedContentArray readConfiguration() {
 		try {
-			Path sharedConfFilePath = Paths.get(CONFIGURATION.getSharedConfPath());
+			Path sharedConfFilePath = Path.of(CONFIGURATION.getSharedConfPath());
 			LOGGER.debug("Reading shared content configuration file: " + sharedConfFilePath);
 			if (Files.exists(sharedConfFilePath)) {
 				String json = Files.readString(sharedConfFilePath, StandardCharsets.UTF_8);
@@ -315,7 +314,7 @@ public class SharedContentConfiguration {
 	private static synchronized void writeConfiguration() {
 		try {
 			isWritingConfiguration = true;
-			Path sharedConfFilePath = Paths.get(CONFIGURATION.getSharedConfPath());
+			Path sharedConfFilePath = Path.of(CONFIGURATION.getSharedConfPath());
 			LOGGER.debug("Writing shared content configuration file: " + sharedConfFilePath);
 			Files.writeString(sharedConfFilePath, GSON.toJson(SHARED_CONTENT_ARRAY), StandardCharsets.UTF_8);
 		} catch (InvalidPathException | IOException ex) {

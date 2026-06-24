@@ -19,7 +19,6 @@ package net.pms.configuration;
 import java.nio.file.Files;
 import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.concurrent.locks.ReentrantReadWriteLock;
 import net.pms.platform.PlatformProgramPaths;
 import net.pms.util.ExecutableInfo;
@@ -359,7 +358,7 @@ public class ConfigurableProgramPaths extends PlatformProgramPaths {
 			if (StringUtils.isBlank(configuredPath)) {
 				return null;
 			}
-			return Paths.get(configuredPath);
+			return Path.of(configuredPath);
 		} catch (ConversionException | InvalidPathException e) {
 			throw new ConfigurationException(
 				"Invalid configured custom program path in \"" + configurationKey + "\": " + e.getMessage(),

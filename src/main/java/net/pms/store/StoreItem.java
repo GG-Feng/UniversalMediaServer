@@ -1493,7 +1493,7 @@ public abstract class StoreItem extends StoreResource {
 				return;
 			}
 
-			File file = this instanceof RealFile ? ((RealFile) this).getFile() : new File(getFileName());
+			File file = this instanceof RealFile rf ? rf.getFile() : new File(getFileName());
 			if (file == null || mediaInfo == null || FileUtil.isUrl(getFileName())) {
 				isExternalSubtitlesParsed = true;
 				return;

@@ -187,66 +187,69 @@ public class JPEGInfo extends ExifInfo {
 		super.parseMetadata(metadata);
 
 		for (Directory directory : metadata.getDirectories()) {
-			if (directory instanceof JpegDirectory jpegDirectory) {
-				parsedInfo.format = ImageFormat.JPEG;
-				if (
-					jpegDirectory.containsTag(JpegDirectory.TAG_IMAGE_WIDTH) &&
-					jpegDirectory.containsTag(JpegDirectory.TAG_IMAGE_HEIGHT)
-				) {
-					parsedInfo.width = jpegDirectory.getInteger(JpegDirectory.TAG_IMAGE_WIDTH);
-					parsedInfo.height = jpegDirectory.getInteger(JpegDirectory.TAG_IMAGE_HEIGHT);
-				}
-				if (jpegDirectory.containsTag(JpegDirectory.TAG_DATA_PRECISION)) {
-					Integer i = jpegDirectory.getInteger(JpegDirectory.TAG_DATA_PRECISION);
-					if (i != null) {
-						parsedInfo.bitDepth = i;
+			switch (directory) {
+				case JpegDirectory jpegDirectory -> {
+					parsedInfo.format = ImageFormat.JPEG;
+					if (
+						jpegDirectory.containsTag(JpegDirectory.TAG_IMAGE_WIDTH) &&
+							jpegDirectory.containsTag(JpegDirectory.TAG_IMAGE_HEIGHT)
+					) {
+						parsedInfo.width = jpegDirectory.getInteger(JpegDirectory.TAG_IMAGE_WIDTH);
+						parsedInfo.height = jpegDirectory.getInteger(JpegDirectory.TAG_IMAGE_HEIGHT);
 					}
-				}
-				if (jpegDirectory.containsTag(JpegDirectory.TAG_NUMBER_OF_COMPONENTS)) {
-					Integer i = jpegDirectory.getInteger(JpegDirectory.TAG_NUMBER_OF_COMPONENTS);
-					if (i != null) {
-						parsedInfo.numComponents = i;
-						/*
-						 * This is "qualified" guessing based on the following assumption:
-					     * Usually 1 = grey scaled, 3 = color YCbCr or YIQ, 4 = color CMYK
-					     *
-					     */
-						switch (parsedInfo.numComponents) {
-							case 1:
-								parsedInfo.colorSpaceType = ColorSpaceType.TYPE_GRAY;
-								break;
-							case 3:
-								parsedInfo.colorSpaceType = ColorSpaceType.TYPE_YCbCr;
-								break;
-							case 4:
-								parsedInfo.colorSpaceType = ColorSpaceType.TYPE_CMYK;
-								break;
-							default:
+					if (jpegDirectory.containsTag(JpegDirectory.TAG_DATA_PRECISION)) {
+						Integer i = jpegDirectory.getInteger(JpegDirectory.TAG_DATA_PRECISION);
+						if (i != null) {
+							parsedInfo.bitDepth = i;
 						}
+					}
+					if (jpegDirectory.containsTag(JpegDirectory.TAG_NUMBER_OF_COMPONENTS)) {
+						Integer i = jpegDirectory.getInteger(JpegDirectory.TAG_NUMBER_OF_COMPONENTS);
+						if (i != null) {
+							parsedInfo.numComponents = i;
+							/*
+							 * This is "qualified" guessing based on the following assumption:
+									ually 1 = grey scaled, 3 = color YCbCr or YIQ, 4 = color CMYK
+								
+								*/
+							switch (parsedInfo.numComponents) {
+								case 1:
+									parsedInfo.colorSpaceType = ColorSpaceType.TYPE_GRAY;
+									break;
+								case 3:
+									parsedInfo.colorSpaceType = ColorSpaceType.TYPE_YCbCr;
+									break;
+								case 4:
+									parsedInfo.colorSpaceType = ColorSpaceType.TYPE_CMYK;
+									break;
+								default:
+							}
 
-						((JPEGParseInfo) parsedInfo).components.clear();
-						for (int j = 0; j < parsedInfo.numComponents; j++) {
-							((JPEGParseInfo) parsedInfo).components.put(j, jpegDirectory.getComponent(j));
+							((JPEGParseInfo) parsedInfo).components.clear();
+							for (int j = 0;j < parsedInfo.numComponents;j++) {
+								((JPEGParseInfo) parsedInfo).components.put(j, jpegDirectory.getComponent(j));
+							}
+						}
+					}
+					if (jpegDirectory.containsTag(JpegDirectory.TAG_COMPRESSION_TYPE)) {
+						Integer i = jpegDirectory.getInteger(JpegDirectory.TAG_COMPRESSION_TYPE);
+						if (i != null) {
+							((JPEGParseInfo) parsedInfo).compressionType = CompressionType.typeOf(i);
+						}
+					}
+					((JPEGParseInfo) parsedInfo).chromaSubsampling =
+						JPEGSubsamplingNotation.calculateJPEGSubsampling(jpegDirectory);
+				}
+				case JfifDirectory jfifDirectory -> {
+					if (jfifDirectory.containsTag(JfifDirectory.TAG_VERSION)) {
+						Integer i = jfifDirectory.getInteger(JfifDirectory.TAG_VERSION);
+						if (i != null) {
+							((JPEGParseInfo) parsedInfo).jfifVersion = i;
 						}
 					}
 				}
-				if (jpegDirectory.containsTag(JpegDirectory.TAG_COMPRESSION_TYPE)) {
-					Integer i = jpegDirectory.getInteger(JpegDirectory.TAG_COMPRESSION_TYPE);
-					if (i != null) {
-						((JPEGParseInfo) parsedInfo).compressionType = CompressionType.typeOf(i);
-					}
-				}
-				((JPEGParseInfo) parsedInfo).chromaSubsampling =
-					JPEGSubsamplingNotation.calculateJPEGSubsampling(jpegDirectory);
-			} else if (directory instanceof JfifDirectory jfifDirectory) {
-				if (jfifDirectory.containsTag(JfifDirectory.TAG_VERSION)) {
-					Integer i = jfifDirectory.getInteger(JfifDirectory.TAG_VERSION);
-					if (i != null) {
-						((JPEGParseInfo) parsedInfo).jfifVersion = i;
-					}
-				}
-			} else if (directory instanceof HuffmanTablesDirectory huffmanTablesDirectory) {
-				((JPEGParseInfo) parsedInfo).isTypicalHuffman = huffmanTablesDirectory.isTypical();
+				case HuffmanTablesDirectory huffmanTablesDirectory -> ((JPEGParseInfo) parsedInfo).isTypicalHuffman = huffmanTablesDirectory.isTypical();
+				case null, default -> {}
 			}
 		}
 	}

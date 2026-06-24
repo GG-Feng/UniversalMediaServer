@@ -16,6 +16,7 @@
  */
 package net.pms.renderers.devices.players;
 
+import java.io.Serial;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.SwingUtilities;
 import net.pms.dlna.DidlHelper;
@@ -28,6 +29,7 @@ import org.slf4j.LoggerFactory;
 
 public class Playlist extends DefaultComboBoxModel<PlaylistItem> {
 
+	@Serial
 	private static final long serialVersionUID = 5934677633834195753L;
 	private static final Logger LOGGER = LoggerFactory.getLogger(Playlist.class);
 
@@ -49,7 +51,7 @@ public class Playlist extends DefaultComboBoxModel<PlaylistItem> {
 		PlaylistItem item = null;
 		try {
 			Object selected = getSelectedItem();
-			PlaylistItem selectedItem = selected instanceof PlaylistItem ? (PlaylistItem) selected : null;
+			PlaylistItem selectedItem = selected instanceof PlaylistItem pi ? pi : null;
 			String selectedName = selectedItem != null ? selectedItem.getName() : null;
 			// See if we have a matching item for the "uri", which could be:
 			if (StringUtils.isBlank(uri) || uri.equals(selectedName)) {

@@ -521,9 +521,9 @@ public class MusicBrainzUtil {
 						if (
 							node.getNodeType() == Node.ELEMENT_NODE &&
 							node.getNodeName().equals("name-credit") &&
-							node instanceof Element
+							node instanceof Element element
 						) {
-							Element artistElement = getChildElement((Element) node, "artist");
+							Element artistElement = getChildElement(element, "artist");
 							if (artistElement != null) {
 								Element artistNameElement = getChildElement(artistElement, "name");
 								if (artistNameElement != null) {
@@ -579,9 +579,9 @@ public class MusicBrainzUtil {
 						if (
 							node.getNodeType() == Node.ELEMENT_NODE &&
 							node.getNodeName().equals("name-credit") &&
-							node instanceof Element
+							node instanceof Element element
 						) {
-							Element artistElement = getChildElement((Element) node, "artist");
+							Element artistElement = getChildElement(element, "artist");
 							if (artistElement != null) {
 								Element artistNameElement = getChildElement(artistElement, "name");
 								if (artistNameElement != null) {
@@ -667,8 +667,8 @@ public class MusicBrainzUtil {
 		int listLength = list.getLength();
 		for (int i = 0; i < listLength; i++) {
 			Node node = list.item(i);
-			if (node.getNodeType() == Node.ELEMENT_NODE && node.getNodeName().equals(name) && node instanceof Element) {
-				return (Element) node;
+			if (node.getNodeType() == Node.ELEMENT_NODE && node.getNodeName().equals(name) && node instanceof Element element1) {
+				return element1;
 			}
 		}
 		return null;

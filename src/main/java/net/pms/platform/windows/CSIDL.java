@@ -22,7 +22,6 @@ import jakarta.annotation.Nullable;
 import java.io.FileNotFoundException;
 import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import net.pms.util.FilePermissions;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
@@ -79,7 +78,7 @@ public enum CSIDL {
 		try {
 			String folderPath = Shell32Util.getFolderPath(csidl.getValue());
 			if (StringUtils.isNotBlank(folderPath)) {
-				Path folder = Paths.get(folderPath);
+				Path folder = Path.of(folderPath);
 				FilePermissions permissions;
 				try {
 					permissions = new FilePermissions(folder);

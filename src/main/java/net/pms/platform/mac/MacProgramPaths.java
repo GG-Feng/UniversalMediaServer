@@ -18,7 +18,6 @@ package net.pms.platform.mac;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import net.pms.platform.PlatformProgramPaths;
 import net.pms.util.ExternalProgramInfo;
 import net.pms.util.FFmpegProgramInfo;
@@ -54,7 +53,7 @@ public class MacProgramPaths extends PlatformProgramPaths {
 		}
 		ffmpegInfo = new FFmpegProgramInfo("FFmpeg", ProgramExecutableType.BUNDLED);
 		ffmpegInfo.setPath(ProgramExecutableType.BUNDLED, ffmpeg);
-		ffmpeg = FileUtil.findExecutableInOSPath(Paths.get("ffmpeg"));
+		ffmpeg = FileUtil.findExecutableInOSPath(Path.of("ffmpeg"));
 		if (ffmpeg != null) {
 			ffmpegInfo.setPath(ProgramExecutableType.INSTALLED, ffmpeg);
 		}
@@ -69,15 +68,15 @@ public class MacProgramPaths extends PlatformProgramPaths {
 		}
 		mPlayerInfo = new ExternalProgramInfo("MPlayer", ProgramExecutableType.BUNDLED);
 		mPlayerInfo.setPath(ProgramExecutableType.BUNDLED, mPlayer);
-		mPlayer = FileUtil.findExecutableInOSPath(Paths.get("mplayer"));
+		mPlayer = FileUtil.findExecutableInOSPath(Path.of("mplayer"));
 		if (mPlayer != null) {
 			mPlayerInfo.setPath(ProgramExecutableType.INSTALLED, mPlayer);
 		}
 
 		// VLC
-		Path vlc = Paths.get("/Applications/VLC.app/Contents/MacOS/VLC");
+		Path vlc = Path.of("/Applications/VLC.app/Contents/MacOS/VLC");
 		if (!Files.exists(vlc)) {
-			vlc = FileUtil.findExecutableInOSPath(Paths.get("VLC"));
+			vlc = FileUtil.findExecutableInOSPath(Path.of("VLC"));
 		}
 		if (vlc != null) {
 			vlcInfo = new ExternalProgramInfo("VLC", ProgramExecutableType.INSTALLED);
@@ -96,7 +95,7 @@ public class MacProgramPaths extends PlatformProgramPaths {
 		}
 		mEncoderInfo = new ExternalProgramInfo("MEncoder", ProgramExecutableType.BUNDLED);
 		mEncoderInfo.setPath(ProgramExecutableType.BUNDLED, mEncoder);
-		mEncoder = FileUtil.findExecutableInOSPath(Paths.get("mencoder"));
+		mEncoder = FileUtil.findExecutableInOSPath(Path.of("mencoder"));
 		if (mEncoder != null) {
 			mEncoderInfo.setPath(ProgramExecutableType.INSTALLED, mEncoder);
 		}
@@ -111,9 +110,9 @@ public class MacProgramPaths extends PlatformProgramPaths {
 		}
 		tsMuxeRInfo = new ExternalProgramInfo("tsMuxeR", ProgramExecutableType.BUNDLED);
 		tsMuxeRInfo.setPath(ProgramExecutableType.BUNDLED, tsMuxeR);
-		tsMuxeR = Paths.get("/Applications/tsMuxerGUI.app/Contents/MacOS/tsMuxeR");
+		tsMuxeR = Path.of("/Applications/tsMuxerGUI.app/Contents/MacOS/tsMuxeR");
 		if (!Files.exists(tsMuxeR)) {
-			tsMuxeR = FileUtil.findExecutableInOSPath(Paths.get("tsMuxeR"));
+			tsMuxeR = FileUtil.findExecutableInOSPath(Path.of("tsMuxeR"));
 		}
 		if (tsMuxeR != null) {
 			tsMuxeRInfo.setPath(ProgramExecutableType.INSTALLED, tsMuxeR);
@@ -129,7 +128,7 @@ public class MacProgramPaths extends PlatformProgramPaths {
 		}
 		flacInfo = new ExternalProgramInfo("FLAC", ProgramExecutableType.BUNDLED);
 		flacInfo.setPath(ProgramExecutableType.BUNDLED, flac);
-		flac = FileUtil.findExecutableInOSPath(Paths.get("flac"));
+		flac = FileUtil.findExecutableInOSPath(Path.of("flac"));
 		if (flac != null) {
 			flacInfo.setPath(ProgramExecutableType.INSTALLED, flac);
 		}
@@ -144,7 +143,7 @@ public class MacProgramPaths extends PlatformProgramPaths {
 		}
 		dcRawInfo = new ExternalProgramInfo("DCRaw", ProgramExecutableType.BUNDLED);
 		dcRawInfo.setPath(ProgramExecutableType.BUNDLED, dcRaw);
-		dcRaw = FileUtil.findExecutableInOSPath(Paths.get("dcraw"));
+		dcRaw = FileUtil.findExecutableInOSPath(Path.of("dcraw"));
 		if (dcRaw != null) {
 			dcRawInfo.setPath(ProgramExecutableType.INSTALLED, dcRaw);
 		}
@@ -159,7 +158,7 @@ public class MacProgramPaths extends PlatformProgramPaths {
 		}
 		youtubeDlInfo = new ExternalProgramInfo("youtube-dl", ProgramExecutableType.BUNDLED);
 		youtubeDlInfo.setPath(ProgramExecutableType.BUNDLED, youtubeDl);
-		youtubeDl = FileUtil.findExecutableInOSPath(Paths.get("youtube-dl"));
+		youtubeDl = FileUtil.findExecutableInOSPath(Path.of("youtube-dl"));
 		if (youtubeDl != null) {
 			flacInfo.setPath(ProgramExecutableType.INSTALLED, youtubeDl);
 		}

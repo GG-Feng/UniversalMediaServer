@@ -339,7 +339,7 @@ public final class MediaTableMusicBrainzReleases extends MediaTable {
 	public static AlbumMetadata getMusicBrainzAlbum(String mbid) {
 		try (
 			Connection connection = MediaDatabase.getConnectionIfAvailable();
-			PreparedStatement updateStatement = connection.prepareStatement(SQL_GET_MBID, ResultSet.TYPE_FORWARD_ONLY);
+			PreparedStatement updateStatement = connection.prepareStatement(SQL_GET_MBID, ResultSet.TYPE_FORWARD_ONLY)
 		) {
 			UUID mbidRecord = UUID.fromString(StringUtils.trimToEmpty(mbid));
 			updateStatement.setObject(1, mbidRecord);
@@ -363,7 +363,7 @@ public final class MediaTableMusicBrainzReleases extends MediaTable {
 	public static void storeMusicBrainzAlbum(AlbumMetadata album) {
 		try (
 			Connection connection = MediaDatabase.getConnectionIfAvailable();
-			PreparedStatement updateStatement = connection.prepareStatement(SQL_GET_MBID, ResultSet.TYPE_FORWARD_ONLY, ResultSet.CONCUR_UPDATABLE);
+			PreparedStatement updateStatement = connection.prepareStatement(SQL_GET_MBID, ResultSet.TYPE_FORWARD_ONLY, ResultSet.CONCUR_UPDATABLE)
 		) {
 			UUID mbidRecord = UUID.fromString(StringUtils.trimToEmpty(album.getMbReleaseid()));
 			updateStatement.setObject(1, mbidRecord);

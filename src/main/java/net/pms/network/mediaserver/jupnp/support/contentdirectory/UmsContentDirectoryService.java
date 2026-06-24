@@ -402,10 +402,10 @@ public class UmsContentDirectoryService {
 
 				StoreResource resource = null;
 				if (!modelObjectToAdd.getItems().isEmpty()) {
-					resource = createItemResource(storeContainer, modelObjectToAdd.getItems().get(0), resource);
+					resource = createItemResource(storeContainer, modelObjectToAdd.getItems().getFirst(), resource);
 				}
 				if (!modelObjectToAdd.getContainers().isEmpty()) {
-					resource = createContainerResource(storeContainer, modelObjectToAdd.getContainers().get(0), resource);
+					resource = createContainerResource(storeContainer, modelObjectToAdd.getContainers().getFirst(), resource);
 				}
 				if (resource != null) {
 					MediaScanner.backgroundScanFileOrFolder(resource.getFileName());
@@ -799,7 +799,7 @@ public class UmsContentDirectoryService {
 		if (browseDirectChildren) {
 			StoreContainer parentFolder;
 			if (resources != null && resourcesCount > 0) {
-				parentFolder = resources.get(0).getParent();
+				parentFolder = resources.getFirst().getParent();
 			} else {
 				StoreResource resource = renderer.getMediaStore().getResource(objectID);
 				if (resource instanceof StoreContainer storeContainer) {
@@ -976,7 +976,7 @@ public class UmsContentDirectoryService {
 		if (resources != null) {
 			if (searchCriteria != null) {
 				UMSUtils.filterResourcesByName(resources, searchCriteria, false, false);
-				if (xbox360 && !resources.isEmpty() && resources.get(0) instanceof StoreContainer storeContainer) {
+				if (xbox360 && !resources.isEmpty() && resources.getFirst() instanceof StoreContainer storeContainer) {
 					resources = storeContainer.getChildren();
 				}
 			}
@@ -1020,7 +1020,7 @@ public class UmsContentDirectoryService {
 		} else {
 			StoreContainer parentFolder;
 			if (resources != null && resourceCount > 0) {
-				parentFolder = resources.get(0).getParent();
+				parentFolder = resources.getFirst().getParent();
 			} else {
 				StoreResource resource = renderer.getMediaStore().getResource(containerId);
 				if (resource instanceof StoreContainer storeContainer) {

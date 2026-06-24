@@ -16,6 +16,8 @@
  */
 package net.pms.util;
 
+import java.io.Serial;
+
 /**
  * An {@link Exception} indicating a problem with the argument(s).
  *
@@ -23,6 +25,7 @@ package net.pms.util;
  */
 public class InvalidArgumentException extends Exception {
 
+	@Serial
 	private static final long serialVersionUID = 1L;
 
 	public InvalidArgumentException() {

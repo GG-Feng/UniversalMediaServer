@@ -15,7 +15,7 @@
  * Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
  */
 package net.pms.util;
-
+import java.io.Serial;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.math.MathContext;
@@ -75,6 +75,7 @@ import jakarta.annotation.Nullable;
  * @author Nadahar
  */
 public class Rational extends Number implements Comparable<Rational> {
+	@Serial
 	private static final long serialVersionUID = 3L;
 
 	/**
@@ -320,7 +321,7 @@ public class Rational extends Number implements Comparable<Rational> {
 			return null;
 		}
 		String[] numbers = value.trim().split("\\s*(?:/|:)\\s*", 2);
-		DecimalFormat decimalFormat = numberFormat instanceof DecimalFormat ? (DecimalFormat) numberFormat : null;
+		DecimalFormat decimalFormat = numberFormat instanceof DecimalFormat df ? df : null;
 
 		BigDecimal decimalNumerator = parseBigDecimal(numbers[0], decimalFormat);
 		if (decimalNumerator == null) {
@@ -1912,10 +1913,10 @@ public class Rational extends Number implements Comparable<Rational> {
 		boolean numberIsNaN;
 		boolean numberIsInfinite;
 		int numberSignum;
-		if (number instanceof Rational) {
-			numberIsNaN = Rational.isNaN((Rational) number);
-			numberIsInfinite = Rational.isInfinite((Rational) number);
-			numberSignum = ((Rational) number).numerator.signum();
+		if (number instanceof Rational rational) {
+			numberIsNaN = Rational.isNaN(rational);
+			numberIsInfinite = Rational.isInfinite(rational);
+			numberSignum = rational.numerator.signum();
 		} else if (number instanceof Float) {
 			numberIsNaN = Float.isNaN(number.floatValue());
 			numberIsInfinite = Float.isInfinite(number.floatValue());
@@ -1950,11 +1951,11 @@ public class Rational extends Number implements Comparable<Rational> {
 		}
 
 		// List known integer types for faster and more accurate comparison
-		if (number instanceof BigInteger) {
+		if (number instanceof BigInteger integer) {
 			if (isInteger()) {
-				return bigIntegerValue().compareTo((BigInteger) number);
+				return bigIntegerValue().compareTo(integer);
 			}
-			return bigDecimalValue(2, RoundingMode.HALF_EVEN).compareTo(new BigDecimal((BigInteger) number));
+			return bigDecimalValue(2, RoundingMode.HALF_EVEN).compareTo(new BigDecimal(integer));
 		}
 		if (
 			number instanceof AtomicInteger ||
@@ -1969,8 +1970,8 @@ public class Rational extends Number implements Comparable<Rational> {
 			}
 			return bigDecimalValue(2, RoundingMode.HALF_EVEN).compareTo(new BigDecimal(number.longValue()));
 		}
-		if (number instanceof BigDecimal) {
-			Rational other = valueOf((BigDecimal) number);
+		if (number instanceof BigDecimal decimal) {
+			Rational other = valueOf(decimal);
 			return compareTo(other);
 		}
 		return bigDecimalValue().compareTo(new BigDecimal(number.doubleValue()));
@@ -2023,8 +2024,7 @@ public class Rational extends Number implements Comparable<Rational> {
 		if (!(object instanceof Number)) {
 			return false;
 		}
-		if (object instanceof Rational) {
-			Rational other = (Rational) object;
+		if (object instanceof Rational other) {
 			if (reducedDenominator == null) {
 				if (other.reducedDenominator != null) {
 					return false;

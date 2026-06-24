@@ -327,7 +327,7 @@ public class ProcessWrapperImpl extends Thread implements ProcessWrapper {
 	 * @return The {@link BufferedOutputByteArrayImpl} or {@code null}.
 	 */
 	public BufferedOutputByteArrayImpl getOutputByteArray() {
-		return bo instanceof BufferedOutputByteArrayImpl ? (BufferedOutputByteArrayImpl) bo : null;
+		return bo instanceof BufferedOutputByteArrayImpl bobai ? bobai : null;
 	}
 
 	@Override

@@ -16,6 +16,7 @@
  */
 package net.pms.dlna.protocolinfo;
 
+import java.io.Serial;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashSet;
@@ -34,6 +35,7 @@ import org.apache.commons.lang3.StringUtils;
  */
 public class DLNAOrgPlaySpeeds implements ProtocolInfoAttribute {
 
+	@Serial
 	private static final long serialVersionUID = 1L;
 
 	/** The static {@code NONE} instance representing a blank/empty value */

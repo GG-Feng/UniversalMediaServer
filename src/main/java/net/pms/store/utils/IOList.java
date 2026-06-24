@@ -16,11 +16,7 @@
  */
 package net.pms.store.utils;
 
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileReader;
-import java.io.FileWriter;
-import java.io.IOException;
+import java.io.*;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Date;
@@ -56,6 +52,7 @@ public class IOList extends ArrayList<StoreResource> {
 	public static final int PERMANENT = 1;
 	public static final int AUTOSAVE = 2;
 	public static final int AUTOREMOVE = 4;
+	@Serial
 	private static final long serialVersionUID = 8042924548275374060L;
 	private final Renderer renderer;
 	private final int mode;

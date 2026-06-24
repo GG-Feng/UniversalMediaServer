@@ -33,7 +33,7 @@ import java.net.MalformedURLException;
 import java.net.URL;
 import java.net.URLClassLoader;
 import java.net.URLConnection;
-import java.nio.file.Paths;
+import java.nio.file.Path;
 import net.pms.image.Image;
 import net.pms.image.ImageTypeAdapter;
 import net.pms.network.HttpServletHelper;
@@ -133,7 +133,7 @@ public class GuiHttpServlet extends HttpServletHelper {
 
 	private static URL getUrl(String url) {
 		try {
-			return Paths.get(url).toUri().toURL();
+			return Path.of(url).toUri().toURL();
 		} catch (IllegalArgumentException | MalformedURLException e) {
 			return null;
 		}

@@ -27,5 +27,5 @@ public enum ProcessTicketAction {
 	/** Remove a process from management */
 	REMOVE,
 	/** Schedule a process for immediate shutdown */
-	SHUTDOWN;
+	SHUTDOWN
 }

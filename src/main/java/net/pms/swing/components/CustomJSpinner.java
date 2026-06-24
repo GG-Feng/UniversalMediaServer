@@ -68,13 +68,13 @@ public class CustomJSpinner extends javax.swing.JSpinner {
 	 */
 	public CustomJSpinner(@Nonnull SpinnerModel model, boolean enterMoveFocus) {
 		super(model);
-		if (model instanceof SpinnerIntModel) {
+		if (model instanceof SpinnerIntModel intModel) {
 			this.addMouseWheelListener(
 				new MouseWheelRoll(
 					this,
-					((SpinnerIntModel) model).getMinimum(),
-					((SpinnerIntModel) model).getMaximum(),
-					((SpinnerIntModel) model).getStepSize()
+					intModel.getMinimum(),
+					intModel.getMaximum(),
+					intModel.getStepSize()
 				)
 			);
 		}

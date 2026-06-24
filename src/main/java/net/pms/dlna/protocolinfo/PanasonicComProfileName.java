@@ -16,6 +16,7 @@
  */
 package net.pms.dlna.protocolinfo;
 
+import java.io.Serial;
 import net.pms.dlna.protocolinfo.ProtocolInfoAttributeName.KnownProtocolInfoAttributeName;
 
 /**
@@ -140,6 +141,7 @@ public interface PanasonicComProfileName extends ProfileName {
 	 */
 	public static class DefaultPanasonicComProfileName extends AbstractDefaultProfileName implements PanasonicComProfileName {
 
+		@Serial
 		private static final long serialVersionUID = 1L;
 
 		/**

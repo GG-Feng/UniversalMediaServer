@@ -241,7 +241,7 @@ public class MediaInfoParser {
 							chapter.setStart(lt.toNanoOfDay() / 1000_000_000D);
 							//set end for previous chapter
 							if (!chapters.isEmpty()) {
-								chapters.get(chapters.size() - 1).setEnd(chapter.getStart());
+								chapters.getLast().setEnd(chapter.getStart());
 							}
 							if (!chapterTitle.isEmpty()) {
 								String lang = MediaLang.UND;
@@ -263,7 +263,7 @@ public class MediaInfoParser {
 					}
 					//set end for previous chapter
 					if (!chapters.isEmpty()) {
-						chapters.get(chapters.size() - 1).setEnd(media.getDurationInSeconds());
+						chapters.getLast().setEnd(media.getDurationInSeconds());
 					}
 					media.setChapters(chapters);
 				}

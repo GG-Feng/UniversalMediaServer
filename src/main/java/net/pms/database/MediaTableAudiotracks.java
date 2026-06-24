@@ -235,7 +235,7 @@ public class MediaTableAudiotracks extends MediaTable {
 
 		int trackCount = media.getAudioTrackCount();
 		try (
-			PreparedStatement updateStatment = connection.prepareStatement(SQL_DELETE_BY_FILEID_ID_GREATER_OR_EQUAL);
+			PreparedStatement updateStatment = connection.prepareStatement(SQL_DELETE_BY_FILEID_ID_GREATER_OR_EQUAL)
 		) {
 			updateStatment.setLong(1, fileId);
 			updateStatment.setInt(2, trackCount);
@@ -247,7 +247,7 @@ public class MediaTableAudiotracks extends MediaTable {
 		}
 
 		try (
-			PreparedStatement updateStatment = connection.prepareStatement(SQL_GET_ALL_FILEID_ID, ResultSet.TYPE_FORWARD_ONLY, ResultSet.CONCUR_UPDATABLE);
+			PreparedStatement updateStatment = connection.prepareStatement(SQL_GET_ALL_FILEID_ID, ResultSet.TYPE_FORWARD_ONLY, ResultSet.CONCUR_UPDATABLE)
 		) {
 			for (MediaAudio audioTrack : media.getAudioTracks()) {
 				updateStatment.clearParameters();

@@ -17,6 +17,7 @@
 package net.pms.swing.components;
 
 import java.awt.event.*;
+import java.io.Serial;
 import javax.swing.*;
 import javax.swing.event.ChangeListener;
 import javax.swing.plaf.ActionMapUIResource;
@@ -38,6 +39,7 @@ import javax.swing.plaf.ActionMapUIResource;
  * wraps the original button model and does state management.
  */
 public class TristateCheckBox extends JCheckBox {
+	@Serial
 	private static final long serialVersionUID = -8647081901507254068L;
 
 	/**
@@ -66,7 +68,7 @@ public class TristateCheckBox extends JCheckBox {
 		// Reset the keyboard action map
 		ActionMap map = new ActionMapUIResource();
 		map.put("pressed", new AbstractAction() {
-			private static final long serialVersionUID = -1454039331611902558L;
+			@Serial private static final long serialVersionUID = -1454039331611902558L;
 
 			@Override
 			public void actionPerformed(ActionEvent e) {

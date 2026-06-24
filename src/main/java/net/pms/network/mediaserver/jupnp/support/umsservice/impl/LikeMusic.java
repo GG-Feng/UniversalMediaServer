@@ -164,7 +164,7 @@ public class LikeMusic {
 	}
 
 	private boolean isCountGreaterZero(String sql, Connection connection, String key) {
-		try (PreparedStatement ps = connection.prepareStatement(sql);) {
+		try (PreparedStatement ps = connection.prepareStatement(sql)) {
 			ps.setString(1, key);
 			ResultSet rs = ps.executeQuery();
 			if (rs.next()) {

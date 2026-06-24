@@ -16,7 +16,10 @@
  */
 package net.pms.external.update;
 
+import java.io.Serial;
+
 public class UpdateException extends Exception {
+	@Serial
 	private static final long serialVersionUID = 661674274433241720L;
 
 	UpdateException(String message) {

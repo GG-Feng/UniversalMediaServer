@@ -46,6 +46,6 @@ public enum ProcessState {
 	SIGALRM,
 
 	/** {@link POSIXSignal#SIGKILL} has been sent */
-	SIGKILL;
+	SIGKILL
 }
 

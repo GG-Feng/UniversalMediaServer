@@ -53,10 +53,8 @@ public class MusicBrainzPersonFolder extends VirtualFolderDbIdNamed {
 	 * encode the role type in the name field and revert later.
 	 */
 	private static String getIdent(DbIdMediaType type, String person) {
-		if (type ==  null) {
-			throw new RuntimeException("DbidMediaType is NULL");
-		}
 		switch (type) {
+			case null -> throw new RuntimeException("DbidMediaType is NULL");
 			case TYPE_PERSON_COMPOSER -> {
 				return String.format("%s%s", DbIdMediaType.PERSON_COMPOSER_PREFIX, person);
 			}

@@ -25,6 +25,7 @@ import java.awt.Window;
 import java.awt.event.ActionEvent;
 import java.io.File;
 import java.io.IOException;
+import java.io.Serial;
 import java.util.List;
 import java.util.Map;
 import javax.swing.Box;
@@ -223,7 +224,7 @@ public class RendererFrame extends JFrame {
 	private File chooseConf(final File dir, final String filename) {
 		final File file = new File(filename);
 		JFileChooser fc = new JFileChooser(dir) {
-			private static final long serialVersionUID = -3606991702534289691L;
+			@Serial private static final long serialVersionUID = -3606991702534289691L;
 
 			@Override
 			public boolean isTraversable(File d) {

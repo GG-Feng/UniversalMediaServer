@@ -8,6 +8,7 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.Serial;
 import java.nio.file.Files;
 import net.pms.network.HttpServletHelper;
 import net.pms.store.MediaScanner;
@@ -20,6 +21,7 @@ import org.slf4j.LoggerFactory;
 @WebServlet(name = "MEDIA SERVER IMPORT RESOURCE", urlPatterns = { "/import" }, displayName = "Media Server Import Resource Servlet")
 public class MediaServerImportResourceServlet extends HttpServletHelper {
 
+	@Serial
 	private static final long serialVersionUID = 1L;
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(MediaServerImportResourceServlet.class.getName());

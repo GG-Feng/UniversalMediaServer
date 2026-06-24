@@ -274,7 +274,7 @@ public class FFMpegVideo extends Engine {
 					videoFilterOptions.add(params.getSid().getExternalFile().getPath());
 					subsPictureFilter.append("[1:s]overlay,format=yuv420p"); // this assumes the sub file is single-language
 				}
-				filterChain.add(0, subsPictureFilter.toString());
+				filterChain.addFirst(subsPictureFilter.toString());
 			}
 
 			if (StringUtils.isNotBlank(subsFilter)) {
@@ -1724,7 +1724,7 @@ public class FFMpegVideo extends Engine {
 			if (output.getExitCode() == 0) {
 				if (!output.getOutput().isEmpty()) {
 					Pattern pattern = Pattern.compile("^ffmpeg version\\s+(.*?)\\s+Copyright", Pattern.CASE_INSENSITIVE);
-					Matcher matcher = pattern.matcher(output.getOutput().get(0));
+					Matcher matcher = pattern.matcher(output.getOutput().getFirst());
 					if (matcher.find() && StringUtils.isNotBlank(matcher.group(1))) {
 						result.version(new Version(matcher.group(1)));
 					}

@@ -28,7 +28,6 @@ import java.nio.file.Files;
 import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
 import java.nio.file.PathMatcher;
-import java.nio.file.Paths;
 import java.nio.file.SimpleFileVisitor;
 import java.nio.file.StandardWatchEventKinds;
 import java.nio.file.WatchEvent;
@@ -80,7 +79,7 @@ public class FileWatcher {
 	public static void add(Watch w) {
 		LOGGER.trace("FileWatcher: Adding " + w.getFileSpec());
 		try {
-			Path dir = Paths.get(FilenameUtils.getFullPath(w.getFileSpec()));
+			Path dir = Path.of(FilenameUtils.getFullPath(w.getFileSpec()));
 			LOGGER.trace("FileWatcher: path " + dir);
 			w.init(dir);
 			if (keys.contains(w)) {

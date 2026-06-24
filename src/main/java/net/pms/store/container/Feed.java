@@ -70,7 +70,7 @@ public class Feed extends StoreContainer {
 			SyndFeed feed = input.build(new XmlReader(new ByteArrayInputStream(b)));
 			setName(feed.getTitle());
 			if (feed.getCategories() != null && !feed.getCategories().isEmpty()) {
-				SyndCategory category = feed.getCategories().get(0);
+				SyndCategory category = feed.getCategories().getFirst();
 				tempCategory = category.getName();
 			}
 			List<SyndEntry> entries = feed.getEntries();

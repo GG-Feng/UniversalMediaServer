@@ -141,19 +141,12 @@ public class SysTray {
 			}
 			return new SvgMultiResolutionImage(document);
 		} else {
-			String[] iconsPath;
-			switch (icon) {
-				case "icon-darkmode" -> {
-					iconsPath = new String[]{"icon-darkmode.png", "icon-darkmode@2x.png", "icon-darkmode-32.png"};
-				}
-				case "icon-bw" -> {
-					iconsPath = new String[]{"icon-bw-22.png", "icon-bw-32.png"};
-				}
-				default -> {
-					iconsPath = new String[]{"icon-16.png", "icon-20.png", "icon-24.png", "icon-28.png", "icon-32.png", "icon-36.png",
+			String[] iconsPath = switch (icon) {
+				case "icon-darkmode" -> new String[]{"icon-darkmode.png", "icon-darkmode@2x.png", "icon-darkmode-32.png"};
+				case "icon-bw" -> new String[]{"icon-bw-22.png", "icon-bw-32.png"};
+				default -> new String[]{"icon-16.png", "icon-20.png", "icon-24.png", "icon-28.png", "icon-32.png", "icon-36.png",
 						"icon-40.png", "icon-44.png", "icon-48.png", "icon-52.png", "icon-56.png", "icon-60.png", "icon-64.png"};
-				}
-			}
+			};
 			List<BufferedImage> bufferedImages = new ArrayList<>();
 			for (String iconPath : iconsPath) {
 				try {
@@ -172,7 +165,7 @@ public class SysTray {
 			if (bufferedImages.size() > 1) {
 				return new BaseMultiResolutionImage(bufferedImages.toArray(BufferedImage[]::new));
 			} else if (!bufferedImages.isEmpty()) {
-				return bufferedImages.get(0);
+				return bufferedImages.getFirst();
 			}
 		}
 		return null;

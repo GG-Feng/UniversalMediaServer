@@ -20,6 +20,7 @@ import com.drew.metadata.Metadata;
 import com.google.gson.JsonObject;
 import java.awt.color.ColorSpace;
 import java.awt.image.ColorModel;
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.Arrays;
 import net.pms.image.ExifInfo.ExifParseInfo;
@@ -49,6 +50,7 @@ import org.slf4j.LoggerFactory;
  */
 @SuppressWarnings("serial")
 public abstract class ImageInfo implements Serializable {
+	@Serial
 	private static final long serialVersionUID = 4247040093720562338L;
 
 	/*
@@ -265,9 +267,9 @@ public abstract class ImageInfo implements Serializable {
 		}
 		if (
 			applyExifOrientation &&
-			parsedInfo instanceof ExifParseInfo &&
-			((ExifParseInfo) parsedInfo).exifOrientation != null &&
-			ImagesUtil.isExifAxesSwapNeeded(((ExifParseInfo) parsedInfo).exifOrientation)
+			parsedInfo instanceof ExifParseInfo info &&
+			info.exifOrientation != null &&
+			ImagesUtil.isExifAxesSwapNeeded(info.exifOrientation)
 		) {
 			this.width = height;
 			this.height = width;
@@ -522,9 +524,9 @@ public abstract class ImageInfo implements Serializable {
 		}
 		if (
 			applyExifOrientation &&
-			parsedInfo instanceof ExifParseInfo &&
-			((ExifParseInfo) parsedInfo).exifOrientation != null &&
-			ImagesUtil.isExifAxesSwapNeeded(((ExifParseInfo) parsedInfo).exifOrientation)
+			parsedInfo instanceof ExifParseInfo info &&
+			info.exifOrientation != null &&
+			ImagesUtil.isExifAxesSwapNeeded(info.exifOrientation)
 		) {
 			this.width = height;
 			this.height = width;
@@ -781,9 +783,9 @@ public abstract class ImageInfo implements Serializable {
 
 		if (
 			applyExifOrientation &&
-			parsedInfo instanceof ExifParseInfo &&
-			((ExifParseInfo) parsedInfo).exifOrientation != null &&
-			ImagesUtil.isExifAxesSwapNeeded(((ExifParseInfo) parsedInfo).exifOrientation)
+			parsedInfo instanceof ExifParseInfo info &&
+			info.exifOrientation != null &&
+			ImagesUtil.isExifAxesSwapNeeded(info.exifOrientation)
 		) {
 			this.width = height;
 			this.height = width;

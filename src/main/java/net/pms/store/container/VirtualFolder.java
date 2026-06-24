@@ -240,7 +240,7 @@ public class VirtualFolder extends StoreContainer {
 			parent.addChild(new VirtualFolder(renderer, virtualFolder), true, true);
 		}
 		while (!discoverable.isEmpty()) {
-			manageFile(discoverable.remove(0));
+			manageFile(discoverable.removeFirst());
 		}
 		if (fs != null) {
 			fs.update(searchList);

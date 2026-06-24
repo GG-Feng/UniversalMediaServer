@@ -118,7 +118,7 @@ public class AuthService {
 		if (authHeaders == null || authHeaders.isEmpty()) {
 			return null;
 		}
-		return getAccountLoggedIn(authHeaders.get(0), host);
+		return getAccountLoggedIn(authHeaders.getFirst(), host);
 	}
 
 	public static Account getAccountLoggedIn(HttpServletRequest req) {

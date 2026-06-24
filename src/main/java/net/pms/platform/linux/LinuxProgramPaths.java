@@ -19,7 +19,6 @@ package net.pms.platform.linux;
 import java.io.FileNotFoundException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import net.pms.platform.PlatformProgramPaths;
 import net.pms.util.ExternalProgramInfo;
 import net.pms.util.FFmpegProgramInfo;
@@ -50,7 +49,7 @@ public class LinuxProgramPaths extends PlatformProgramPaths {
 	 */
 	public LinuxProgramPaths() {
 		// We use the system FFmpeg if it exists, otherwise use ours
-		Path ffmpeg = FileUtil.findExecutableInOSPath(Paths.get("ffmpeg"));
+		Path ffmpeg = FileUtil.findExecutableInOSPath(Path.of("ffmpeg"));
 		ffmpegInfo = new FFmpegProgramInfo("FFmpeg", ProgramExecutableType.INSTALLED);
 		if (ffmpeg != null) {
 			ffmpegInfo.setPath(ProgramExecutableType.INSTALLED, ffmpeg);
@@ -68,7 +67,7 @@ public class LinuxProgramPaths extends PlatformProgramPaths {
 		}
 
 		// MPlayer
-		Path mPlayer = FileUtil.findExecutableInOSPath(Paths.get("mplayer"));
+		Path mPlayer = FileUtil.findExecutableInOSPath(Path.of("mplayer"));
 		if (mPlayer != null) {
 			mPlayerInfo = new ExternalProgramInfo("MPlayer", ProgramExecutableType.INSTALLED);
 			mPlayerInfo.setPath(ProgramExecutableType.INSTALLED, mPlayer);
@@ -77,7 +76,7 @@ public class LinuxProgramPaths extends PlatformProgramPaths {
 		}
 
 		// VLC
-		Path vlc = FileUtil.findExecutableInOSPath(Paths.get("vlc"));
+		Path vlc = FileUtil.findExecutableInOSPath(Path.of("vlc"));
 		if (vlc != null) {
 			vlcInfo = new ExternalProgramInfo("VLC", ProgramExecutableType.INSTALLED);
 			vlcInfo.setPath(ProgramExecutableType.INSTALLED, vlc);
@@ -86,7 +85,7 @@ public class LinuxProgramPaths extends PlatformProgramPaths {
 		}
 
 		// MEncoder
-		Path mEncoder = FileUtil.findExecutableInOSPath(Paths.get("mencoder"));
+		Path mEncoder = FileUtil.findExecutableInOSPath(Path.of("mencoder"));
 		if (mEncoder != null) {
 			mEncoderInfo = new ExternalProgramInfo("MEncoder", ProgramExecutableType.INSTALLED);
 			mEncoderInfo.setPath(ProgramExecutableType.INSTALLED, mEncoder);
@@ -104,13 +103,13 @@ public class LinuxProgramPaths extends PlatformProgramPaths {
 		}
 		tsMuxeRInfo = new ExternalProgramInfo("tsMuxeR", ProgramExecutableType.BUNDLED);
 		tsMuxeRInfo.setPath(ProgramExecutableType.BUNDLED, tsMuxeR);
-		tsMuxeR = FileUtil.findExecutableInOSPath(Paths.get("tsMuxeR"));
+		tsMuxeR = FileUtil.findExecutableInOSPath(Path.of("tsMuxeR"));
 		if (tsMuxeR != null) {
 			tsMuxeRInfo.setPath(ProgramExecutableType.INSTALLED, tsMuxeR);
 		}
 
 		// FLAC
-		Path flac = FileUtil.findExecutableInOSPath(Paths.get("flac"));
+		Path flac = FileUtil.findExecutableInOSPath(Path.of("flac"));
 		if (flac != null) {
 			flacInfo = new ExternalProgramInfo("FLAC", ProgramExecutableType.INSTALLED);
 			flacInfo.setPath(ProgramExecutableType.INSTALLED, flac);
@@ -119,7 +118,7 @@ public class LinuxProgramPaths extends PlatformProgramPaths {
 		}
 
 		// DCRaw
-		Path dcRaw = FileUtil.findExecutableInOSPath(Paths.get("dcraw"));
+		Path dcRaw = FileUtil.findExecutableInOSPath(Path.of("dcraw"));
 		if (dcRaw != null) {
 			dcRawInfo = new ExternalProgramInfo("DCRaw", ProgramExecutableType.INSTALLED);
 			dcRawInfo.setPath(ProgramExecutableType.INSTALLED, dcRaw);
@@ -137,7 +136,7 @@ public class LinuxProgramPaths extends PlatformProgramPaths {
 		}
 		youtubeDlInfo = new ExternalProgramInfo("youtube-dl", ProgramExecutableType.BUNDLED);
 		youtubeDlInfo.setPath(ProgramExecutableType.BUNDLED, youtubeDl);
-		youtubeDl = FileUtil.findExecutableInOSPath(Paths.get("youtube-dl"));
+		youtubeDl = FileUtil.findExecutableInOSPath(Path.of("youtube-dl"));
 		if (youtubeDl != null) {
 			youtubeDlInfo.setPath(ProgramExecutableType.INSTALLED, youtubeDl);
 		}

@@ -20,7 +20,6 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import net.pms.platform.PlatformProgramPaths;
@@ -79,7 +78,7 @@ public class WindowsProgramPaths extends PlatformProgramPaths {
 
 		ffmpegInfo = new FFmpegProgramInfo("FFmpeg", ProgramExecutableType.BUNDLED);
 		ffmpegInfo.setPath(ProgramExecutableType.BUNDLED, ffmpeg);
-		ffmpeg = FileUtil.findExecutableInOSPath(Paths.get("ffmpeg.exe"));
+		ffmpeg = FileUtil.findExecutableInOSPath(Path.of("ffmpeg.exe"));
 		if (ffmpeg != null) {
 			ffmpegInfo.setPath(ProgramExecutableType.INSTALLED, ffmpeg);
 		}
@@ -88,7 +87,7 @@ public class WindowsProgramPaths extends PlatformProgramPaths {
 		Path mPlayer = resolve("mplayer.exe");
 		mPlayerInfo = new ExternalProgramInfo("MPlayer", ProgramExecutableType.BUNDLED);
 		mPlayerInfo.setPath(ProgramExecutableType.BUNDLED, mPlayer);
-		mPlayer = FileUtil.findExecutableInOSPath(Paths.get("mplayer.exe"));
+		mPlayer = FileUtil.findExecutableInOSPath(Path.of("mplayer.exe"));
 		if (mPlayer != null) {
 			mPlayerInfo.setPath(ProgramExecutableType.INSTALLED, mPlayer);
 		}
@@ -96,7 +95,7 @@ public class WindowsProgramPaths extends PlatformProgramPaths {
 		// VLC
 		Path vlcPath = PlatformUtils.INSTANCE.getVlcPath();
 		if (vlcPath == null || !Files.exists(vlcPath)) {
-			vlcPath = FileUtil.findExecutableInOSPath(Paths.get("vlc.exe"));
+			vlcPath = FileUtil.findExecutableInOSPath(Path.of("vlc.exe"));
 		}
 		if (vlcPath != null) {
 			vlcInfo = new ExternalProgramInfo("VLC", ProgramExecutableType.INSTALLED);
@@ -109,7 +108,7 @@ public class WindowsProgramPaths extends PlatformProgramPaths {
 		Path mEncoder = resolve("mencoder.exe");
 		mEncoderInfo = new ExternalProgramInfo("MEncoder", ProgramExecutableType.BUNDLED);
 		mEncoderInfo.setPath(ProgramExecutableType.BUNDLED, mEncoder);
-		mEncoder = FileUtil.findExecutableInOSPath(Paths.get("mencoder.exe"));
+		mEncoder = FileUtil.findExecutableInOSPath(Path.of("mencoder.exe"));
 		if (mEncoder != null) {
 			mEncoderInfo.setPath(ProgramExecutableType.INSTALLED, mEncoder);
 		}
@@ -118,7 +117,7 @@ public class WindowsProgramPaths extends PlatformProgramPaths {
 		Path tsMuxeR = resolve("tsMuxeR.exe");
 		tsMuxeRInfo = new ExternalProgramInfo("tsMuxeR", ProgramExecutableType.BUNDLED);
 		tsMuxeRInfo.setPath(ProgramExecutableType.BUNDLED, tsMuxeR);
-		tsMuxeR = FileUtil.findExecutableInOSPath(Paths.get("tsMuxeR.exe"));
+		tsMuxeR = FileUtil.findExecutableInOSPath(Path.of("tsMuxeR.exe"));
 		if (tsMuxeR != null) {
 			tsMuxeRInfo.setPath(ProgramExecutableType.INSTALLED, tsMuxeR);
 		}
@@ -132,7 +131,7 @@ public class WindowsProgramPaths extends PlatformProgramPaths {
 		Path dcRaw = resolve("dcrawMS.exe");
 		dcRawInfo = new ExternalProgramInfo("DCRaw", ProgramExecutableType.BUNDLED);
 		dcRawInfo.setPath(ProgramExecutableType.BUNDLED, dcRaw);
-		dcRaw = FileUtil.findExecutableInOSPath(Paths.get("dcrawMS.exe"));
+		dcRaw = FileUtil.findExecutableInOSPath(Path.of("dcrawMS.exe"));
 		if (dcRaw != null) {
 			dcRawInfo.setPath(ProgramExecutableType.INSTALLED, dcRaw);
 		}
@@ -206,7 +205,7 @@ public class WindowsProgramPaths extends PlatformProgramPaths {
 			mediaInfo = null;
 		}
 
-		taskKill = FileUtil.findExecutableInOSPath(Paths.get("taskkill.exe"));
+		taskKill = FileUtil.findExecutableInOSPath(Path.of("taskkill.exe"));
 	}
 
 	@Override

@@ -19,7 +19,6 @@ package net.pms.io;
 import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
@@ -474,15 +473,15 @@ public class SimpleProcessWrapper<C extends ProcessWrapperConsumer<R, T>, R exte
 			throw new IllegalArgumentException("command can't be null or empty");
 		}
 		final String executableName;
-		if (StringUtils.isNotBlank(command.get(0))) {
-			Path executable = Paths.get(command.get(0)).getFileName();
+		if (StringUtils.isNotBlank(command.getFirst())) {
+			Path executable = Path.of(command.getFirst()).getFileName();
 			if (executable != null) {
 				executableName = executable.toString();
 			} else {
-				executableName = command.get(0);
+				executableName = command.getFirst();
 			}
 		} else {
-			executableName = command.get(0);
+			executableName = command.getFirst();
 		}
 		boolean manageProcess = timeoutMS > 0;
 		ProcessBuilder processBuilder = new ProcessBuilder(command);
@@ -502,7 +501,7 @@ public class SimpleProcessWrapper<C extends ProcessWrapperConsumer<R, T>, R exte
 		}
 		Future<T> output = consumer.consume(process.getInputStream(), "SPW \"" + executableName + "\" consumer");
 		if (manageProcess) {
-			Services.processManager().addProcess(process, command.get(0), timeoutMS, terminateTimeoutMS);
+			Services.processManager().addProcess(process, command.getFirst(), timeoutMS, terminateTimeoutMS);
 		}
 		int exitCode = Integer.MIN_VALUE;
 		boolean interrupted;
@@ -525,7 +524,7 @@ public class SimpleProcessWrapper<C extends ProcessWrapperConsumer<R, T>, R exte
 			}
 		} while (interrupted);
 		if (manageProcess) {
-			Services.processManager().removeProcess(process, command.get(0));
+			Services.processManager().removeProcess(process, command.getFirst());
 		}
 		try {
 			return consumer.createResult(output.get(), exitCode, null);

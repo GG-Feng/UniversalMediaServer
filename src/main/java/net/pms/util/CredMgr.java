@@ -128,7 +128,7 @@ public class CredMgr {
 		MultiKey key = createKey(owner, tag);
 		// this asks for first!!
 		ArrayList<Credential> list = credentials.get(key);
-		return (list == null ? null : list.get(0));
+		return (list == null ? null : list.getFirst());
 	}
 
 	public String getTag(String owner, String username) {

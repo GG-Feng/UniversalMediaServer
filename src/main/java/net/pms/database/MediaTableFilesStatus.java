@@ -242,7 +242,7 @@ public final class MediaTableFilesStatus extends MediaTable {
 	 */
 	public static MediaStatus getMediaStatus(final Connection connection, final String fullPathToFile, final int userId) {
 		try (
-			PreparedStatement statement = connection.prepareStatement(SQL_GET_ALL);
+			PreparedStatement statement = connection.prepareStatement(SQL_GET_ALL)
 		) {
 			statement.setString(1, fullPathToFile);
 			statement.setInt(2, userId);

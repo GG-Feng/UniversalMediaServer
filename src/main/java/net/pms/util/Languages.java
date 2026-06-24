@@ -590,14 +590,14 @@ public final class Languages {
 				throw new IllegalStateException("Languages.createSortedList encountered an impossible situation");
 			}
 			if (SORTED_LANGUAGES.remove(baseLanguage)) {
-				SORTED_LANGUAGES.add(0, baseLanguage);
+				SORTED_LANGUAGES.addFirst(baseLanguage);
 			}
 
 			// Put matched language first or second depending on coverage
 			LanguageEntry preferredLanguage = getSortedLanguageByLocale(preferredLocale);
 			if (preferredLanguage != null && !preferredLanguage.tag.equals("en-US")) {
 				if (SORTED_LANGUAGES.remove(preferredLanguage) && isRecommended(preferredLanguage)) {
-					SORTED_LANGUAGES.add(0, preferredLanguage);
+					SORTED_LANGUAGES.addFirst(preferredLanguage);
 				} else {
 					/*
 					 * This could constitute a bug if

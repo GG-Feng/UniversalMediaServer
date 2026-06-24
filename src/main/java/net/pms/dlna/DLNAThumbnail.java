@@ -21,6 +21,7 @@ import java.awt.image.BufferedImage;
 import java.awt.image.ColorModel;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.Serial;
 import net.pms.image.Image;
 import net.pms.image.ImageFormat;
 import net.pms.image.ImageInfo;
@@ -48,6 +49,7 @@ public class DLNAThumbnail extends DLNAImage {
 	 * stored, and will require a wipe of all rows with a stored instance. The
 	 * serialVersionUID value below should also be bumped.
 	 */
+	@Serial
 	private static final long serialVersionUID = 1L;
 
 	/**

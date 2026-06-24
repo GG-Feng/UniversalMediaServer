@@ -22,7 +22,6 @@ import java.io.IOException;
 import java.net.URISyntaxException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.Random;
 import org.apache.commons.io.FileUtils;
 import static org.junit.jupiter.api.Assertions.*;
@@ -58,7 +57,7 @@ public class FilePermissionsTest {
 	@Test
 	public void throwsFileNotFoundExceptionIfPathDoesNotExist() throws FileNotFoundException {
 		assertThrows(FileNotFoundException.class, () -> {
-			new FilePermissions(Paths.get("No such file"));
+			new FilePermissions(Path.of("No such file"));
 		}, "FileNotFoundException was expected");
 	}
 
@@ -69,7 +68,7 @@ public class FilePermissionsTest {
 		assertTrue(permissions.isReadable(), "CurrentFolderIsReadable");
 		assertTrue(permissions.isBrowsable(), "CurrentFolderIsBrowsable");
 
-		permissions = new FilePermissions(Paths.get("").toAbsolutePath());
+		permissions = new FilePermissions(Path.of("").toAbsolutePath());
 		assertTrue(permissions.isFolder(), "CurrentFolderIsFolder");
 		assertTrue(permissions.isReadable(), "CurrentFolderIsReadable");
 		assertTrue(permissions.isBrowsable(), "CurrentFolderIsBrowsable");
@@ -84,7 +83,7 @@ public class FilePermissionsTest {
 		assertTrue(permissions.isFolder(), "ParentIsFolder");
 		assertTrue(permissions.isBrowsable(), "ParentIsBrowsable");
 
-		permissions = new FilePermissions(Paths.get(CLASS.getResource("prettified_filenames_metadata.json").toURI()));
+		permissions = new FilePermissions(Path.of(CLASS.getResource("prettified_filenames_metadata.json").toURI()));
 		assertTrue(permissions.isReadable(), "FileIsReadable");
 		assertTrue(permissions.isWritable(), "FileIsWritable");
 		assertFalse(permissions.isFolder(), "FileIsNotFolder");
@@ -106,7 +105,7 @@ public class FilePermissionsTest {
 			}
 		}
 
-		Path path = Paths.get(System.getProperty("java.io.tmpdir"), String.format("UMS_temp_writable_file_%d.tmp", new Random().nextInt(10000)));
+		Path path = Path.of(System.getProperty("java.io.tmpdir"), String.format("UMS_temp_writable_file_%d.tmp", new Random().nextInt(10000)));
 		Files.createFile(path);
 		try {
 			assertTrue(new FilePermissions(path).isReadable(), "TempFileIsReadable");

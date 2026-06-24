@@ -580,7 +580,7 @@ public class NetworkConfiguration {
 
 			// We did not find any non-virtual INTERFACES, so choose the first virtual one if it exists
 			if (!virtualInterfaces.isEmpty()) {
-				return INTERFACES_ASSOCIATIONS.get(virtualInterfaces.get(0));
+				return INTERFACES_ASSOCIATIONS.get(virtualInterfaces.getFirst());
 			}
 
 			return null;

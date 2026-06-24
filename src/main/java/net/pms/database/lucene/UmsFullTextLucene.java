@@ -5,7 +5,7 @@ import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.MethodHandles.Lookup;
 import java.lang.invoke.MethodType;
-import java.nio.file.Paths;
+import java.nio.file.Path;
 import java.sql.Connection;
 import java.sql.DatabaseMetaData;
 import java.sql.PreparedStatement;
@@ -305,7 +305,7 @@ public class UmsFullTextLucene extends FullText {
 			IndexAccess access = INDEX_ACCESS.get(path);
 			while (access == null) {
 				try {
-					Directory indexDir = path.startsWith(IN_MEMORY_PREFIX) ? new ByteBuffersDirectory() : FSDirectory.open(Paths.get(path));
+					Directory indexDir = path.startsWith(IN_MEMORY_PREFIX) ? new ByteBuffersDirectory() : FSDirectory.open(Path.of(path));
 					Analyzer analyzer = new UmsAnalyzer();
 					IndexWriterConfig conf = new IndexWriterConfig(analyzer);
 					conf.setOpenMode(IndexWriterConfig.OpenMode.CREATE_OR_APPEND);

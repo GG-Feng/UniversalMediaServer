@@ -99,16 +99,18 @@ public class UmsDatagramProcessor extends DatagramProcessorImpl {
 
 		UpnpOperation operation = message.getOperation();
 
-		if (operation instanceof UpnpRequest requestOperation) {
-			statusLine.append(requestOperation.getHttpMethodName()).append(" * ");
-			statusLine.append("HTTP/1.").append(operation.getHttpMinorVersion()).append("\r\n");
-		} else if (operation instanceof UpnpResponse responseOperation) {
-			statusLine.append("HTTP/1.").append(operation.getHttpMinorVersion()).append(" ");
-			statusLine.append(responseOperation.getStatusCode()).append(" ").append(responseOperation.getStatusMessage());
-			statusLine.append("\r\n");
-		} else {
-			throw new UnsupportedDataException(
-					"Message operation is not request or response, don't know how to process: " + message
+		switch (operation) {
+			case UpnpRequest requestOperation -> {
+				statusLine.append(requestOperation.getHttpMethodName()).append(" * ");
+				statusLine.append("HTTP/1.").append(operation.getHttpMinorVersion()).append("\r\n");
+			}
+			case UpnpResponse responseOperation -> {
+				statusLine.append("HTTP/1.").append(operation.getHttpMinorVersion()).append(" ");
+				statusLine.append(responseOperation.getStatusCode()).append(" ").append(responseOperation.getStatusMessage());
+				statusLine.append("\r\n");
+			}
+			case null, default -> throw new UnsupportedDataException(
+				"Message operation is not request or response, don't know how to process: " + message
 			);
 		}
 

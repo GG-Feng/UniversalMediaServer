@@ -17,8 +17,10 @@
 package net.pms.util;
 
 import java.io.IOException;
+import java.io.Serial;
 
 public class UnknownFormatException extends IOException {
+	@Serial
 	private static final long serialVersionUID = -3779357403392039811L;
 
 	public UnknownFormatException() {

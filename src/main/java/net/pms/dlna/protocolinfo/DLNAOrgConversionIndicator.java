@@ -16,6 +16,7 @@
  */
 package net.pms.dlna.protocolinfo;
 
+import java.io.Serial;
 import net.pms.dlna.protocolinfo.ProtocolInfoAttributeName.KnownProtocolInfoAttributeName;
 import net.pms.util.ParseException;
 import org.apache.commons.lang3.StringUtils;
@@ -28,6 +29,7 @@ import org.apache.commons.lang3.StringUtils;
  */
 public final class DLNAOrgConversionIndicator implements ProtocolInfoAttribute {
 
+	@Serial
 	private static final long serialVersionUID = 1L;
 
 	/** The static attribute name always used for this class */

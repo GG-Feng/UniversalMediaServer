@@ -16,6 +16,7 @@
  */
 package net.pms.dlna.protocolinfo;
 
+import java.io.Serial;
 import java.io.Serializable;
 
 /**
@@ -28,6 +29,7 @@ import java.io.Serializable;
  */
 public abstract class DeviceProtocolInfoSource<T> implements Serializable {
 
+	@Serial
 	private static final long serialVersionUID = 1L;
 
 	/**

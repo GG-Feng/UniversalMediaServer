@@ -222,7 +222,7 @@ public class MediaTableAudioMetadata extends MediaTable {
 		}
 		MediaAudioMetadata audioMetadata = media.getAudioMetadata();
 		try (
-			PreparedStatement updateStatement = connection.prepareStatement(SQL_GET_AUDIO_METADATA_BY_FILEID, ResultSet.TYPE_FORWARD_ONLY, ResultSet.CONCUR_UPDATABLE);
+			PreparedStatement updateStatement = connection.prepareStatement(SQL_GET_AUDIO_METADATA_BY_FILEID, ResultSet.TYPE_FORWARD_ONLY, ResultSet.CONCUR_UPDATABLE)
 		) {
 			updateStatement.setLong(1, fileId);
 			try (ResultSet rs = updateStatement.executeQuery()) {

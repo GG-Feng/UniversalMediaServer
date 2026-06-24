@@ -2287,7 +2287,7 @@ public class MEncoderVideo extends Engine {
 			if (output.getExitCode() == 0) {
 				if (!output.getOutput().isEmpty()) {
 					Pattern pattern = Pattern.compile("^MEncoder\\s+(.*?)\\s+\\(C\\)", Pattern.CASE_INSENSITIVE);
-					Matcher matcher = pattern.matcher(output.getOutput().get(0));
+					Matcher matcher = pattern.matcher(output.getOutput().getFirst());
 					if (matcher.find() && StringUtils.isNotBlank(matcher.group(1))) {
 						result.version(new Version(matcher.group(1)));
 					}

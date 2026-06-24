@@ -97,7 +97,7 @@ public class FileTranscodeVirtualFolder extends TranscodeVirtualFolder implement
 
 			// If there is a single audio track, set that as audio track
 			// for non-transcoded entries to show the correct language
-			MediaAudio singleAudioTrack = audioTracks.size() == 1 ? audioTracks.get(0) : null;
+			MediaAudio singleAudioTrack = audioTracks.size() == 1 ? audioTracks.getFirst() : null;
 
 			// assemble copies for each combination of audio, subtitle and engine
 			ArrayList<StoreItem> entries = new ArrayList<>();

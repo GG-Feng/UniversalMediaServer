@@ -16,6 +16,7 @@
  */
 package net.pms.dlna.protocolinfo;
 
+import java.io.Serial;
 import net.pms.dlna.protocolinfo.ProtocolInfoAttributeName.KnownProtocolInfoAttributeName;
 import org.jupnp.support.model.dlna.DLNAProfiles;
 
@@ -88,6 +89,7 @@ public interface DLNAOrgProfileName extends ProfileName {
 	 */
 	public static class DefaultDLNAOrgProfileName extends AbstractDefaultProfileName implements DLNAOrgProfileName {
 
+		@Serial
 		private static final long serialVersionUID = 1L;
 
 		/**

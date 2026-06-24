@@ -17,6 +17,7 @@
 package net.pms.image;
 
 import java.awt.image.BufferedImage;
+import java.io.Serial;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
@@ -32,6 +33,7 @@ import net.pms.image.BufferedImageFilter.BufferedImageFilterResult;
  * @author Nadahar
  */
 public class BufferedImageFilterChain extends ArrayList<BufferedImageFilter> {
+	@Serial
 	private static final long serialVersionUID = 1L;
 
 	/**

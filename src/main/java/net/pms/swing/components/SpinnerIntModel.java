@@ -16,6 +16,7 @@
  */
 package net.pms.swing.components;
 
+import java.io.Serial;
 import java.io.Serializable;
 import javax.swing.AbstractSpinnerModel;
 import javax.swing.SpinnerModel;
@@ -29,6 +30,7 @@ import javax.swing.SpinnerModel;
  */
 public class SpinnerIntModel extends AbstractSpinnerModel implements Serializable, SpinnerModel  {
 
+	@Serial
 	private static final long serialVersionUID = 2530845793726723137L;
 	private int stepSize, value, minimum, maximum;
 

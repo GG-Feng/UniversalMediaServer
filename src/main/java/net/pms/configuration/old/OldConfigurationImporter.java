@@ -20,7 +20,6 @@ import java.io.File;
 import java.nio.file.Files;
 import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import net.pms.PMS;
@@ -137,7 +136,7 @@ public class OldConfigurationImporter {
 				LOGGER.info("Checking shared folder: \"{}\"", folder);
 			}
 			try {
-				Path path = Paths.get(folder);
+				Path path = Path.of(folder);
 				if (Files.exists(path)) {
 					if (!Files.isDirectory(path)) {
 						if (KEY_FOLDERS.equals(key)) {

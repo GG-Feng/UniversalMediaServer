@@ -330,7 +330,7 @@ public final class UserTableUsers extends UserTable {
 		LOGGER.info("Listing all users");
 		try (
 			Statement statement = connection.createStatement();
-			ResultSet resultSet = statement.executeQuery(SQL_GET_ALL);
+			ResultSet resultSet = statement.executeQuery(SQL_GET_ALL)
 		) {
 			while (resultSet.next()) {
 				result.add(resultSetToUser(resultSet));
@@ -344,7 +344,7 @@ public final class UserTableUsers extends UserTable {
 	public static boolean hasNoAdmin(final Connection connection) {
 		try (
 			Statement statement = connection.createStatement();
-			ResultSet resultSet = statement.executeQuery(SQL_GET_ADMIN);
+			ResultSet resultSet = statement.executeQuery(SQL_GET_ADMIN)
 		) {
 			return !resultSet.next();
 		} catch (SQLException e) {

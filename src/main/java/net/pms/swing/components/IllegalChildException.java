@@ -16,8 +16,11 @@
  */
 package net.pms.swing.components;
 
+import java.io.Serial;
+
 public class IllegalChildException extends Exception {
 
+	@Serial
 	private static final long serialVersionUID = 1152260088011461750L;
 
 	public IllegalChildException() {

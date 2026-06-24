@@ -427,16 +427,13 @@ public class MediaStore extends StoreContainer {
 				return;
 			}
 		}
-		if (sharedContent instanceof FeedAudioContent feedAudioContent) {
-			parent.addChild(new AudiosFeed(renderer, feedAudioContent.getUri()));
-		} else if (sharedContent instanceof FeedImageContent feedImageContent) {
-			parent.addChild(new ImagesFeed(renderer, feedImageContent.getUri()));
-		} else if (sharedContent instanceof FeedVideoContent feedVideoContent) {
-			parent.addChild(new VideosFeed(renderer, feedVideoContent.getUri()));
-		} else if (sharedContent instanceof StreamAudioContent streamAudioContent) {
-			parent.addChild(new WebAudioStream(renderer, streamAudioContent.getName(), streamAudioContent.getUri(), streamAudioContent.getThumbnail()));
-		} else if (sharedContent instanceof StreamVideoContent streamVideoContent) {
-			parent.addChild(new WebVideoStream(renderer, streamVideoContent.getName(), streamVideoContent.getUri(), streamVideoContent.getThumbnail()));
+		switch (sharedContent) {
+			case FeedAudioContent feedAudioContent -> parent.addChild(new AudiosFeed(renderer, feedAudioContent.getUri()));
+			case FeedImageContent feedImageContent -> parent.addChild(new ImagesFeed(renderer, feedImageContent.getUri()));
+			case FeedVideoContent feedVideoContent -> parent.addChild(new VideosFeed(renderer, feedVideoContent.getUri()));
+			case StreamAudioContent streamAudioContent -> parent.addChild(new WebAudioStream(renderer, streamAudioContent.getName(), streamAudioContent.getUri(), streamAudioContent.getThumbnail()));
+			case StreamVideoContent streamVideoContent -> parent.addChild(new WebVideoStream(renderer, streamVideoContent.getName(), streamVideoContent.getUri(), streamVideoContent.getThumbnail()));
+			case null, default -> {}
 		}
 		setLastModified(1);
 	}

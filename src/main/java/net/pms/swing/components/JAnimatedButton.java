@@ -16,12 +16,14 @@
  */
 package net.pms.swing.components;
 
+import java.io.Serial;
 import java.net.URL;
 import javax.swing.Icon;
 import net.pms.swing.gui.JavaGui;
 
 public class JAnimatedButton extends JImageButton {
 
+	@Serial
 	private static final long serialVersionUID = -8316312033513554308L;
 
 	private AnimatedIcon currentIcon = null;

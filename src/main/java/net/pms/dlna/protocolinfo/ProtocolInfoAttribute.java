@@ -16,6 +16,7 @@
  */
 package net.pms.dlna.protocolinfo;
 
+import java.io.Serial;
 import java.io.Serializable;
 import net.pms.dlna.protocolinfo.ProfileName.DefaultGenericProfileName;
 import net.pms.util.ParseException;
@@ -401,6 +402,7 @@ public interface ProtocolInfoAttribute extends Serializable {
 	 */
 	public static class StringAttribute implements ProtocolInfoAttribute {
 
+		@Serial
 		private static final long serialVersionUID = 1L;
 
 		/** The attribute name */

@@ -21,7 +21,6 @@ import java.io.IOException;
 import java.nio.file.DirectoryStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.HashSet;
 import java.util.Locale;
 import java.util.Set;
@@ -76,7 +75,7 @@ public class SystemFilesHelper {
 			return null;
 		}
 
-		String thumbPrefix = Paths.get(thumbFilename).getFileName().toString() + ".";
+		String thumbPrefix = Path.of(thumbFilename).getFileName().toString() + ".";
 
 		try (DirectoryStream<Path> folderThumbnails = Files.newDirectoryStream(folder.toPath(), (Path entry) -> {
 			Path fileNamePath = entry.getFileName();

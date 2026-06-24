@@ -16,6 +16,7 @@
  */
 package net.pms.dlna.protocolinfo;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.HashSet;
 import java.util.Locale;
@@ -228,6 +229,7 @@ public interface ProtocolInfoAttributeName extends Serializable {
 	 */
 	public static class GenericProtocolInfoAttributeName implements ProtocolInfoAttributeName {
 
+		@Serial
 		private static final long serialVersionUID = 1L;
 
 		/** The attribute name value. */

@@ -433,8 +433,8 @@ public class PlayerApiServlet extends GuiHttpServlet {
 		List<StoreResource> resources = renderer.getMediaStore().getResources(id, true);
 		if (
 			!resources.isEmpty() &&
-			resources.get(0).getParent() != null &&
-			(resources.get(0).getParent() instanceof CodeEnter)
+			resources.getFirst().getParent() != null &&
+			(resources.getFirst().getParent() instanceof CodeEnter)
 		) {
 			return null;
 		}
@@ -446,10 +446,10 @@ public class PlayerApiServlet extends GuiHttpServlet {
 		boolean isRealFolder = false;
 		if (
 			!resources.isEmpty() &&
-			resources.get(0).getParent() != null &&
-			resources.get(0).getParent().isFolder()
+			resources.getFirst().getParent() != null &&
+			resources.getFirst().getParent().isFolder()
 		) {
-			StoreContainer thisResourceFromResources = resources.get(0).getParent();
+			StoreContainer thisResourceFromResources = resources.getFirst().getParent();
 			if (thisResourceFromResources.isChildrenSorted()) {
 				StoreResourceSorter.sortResourcesByDefault(resources, lang);
 			}
@@ -467,8 +467,8 @@ public class PlayerApiServlet extends GuiHttpServlet {
 			}
 			jBreadcrumbs = getBreadcrumbs(thisResourceFromResources, lang);
 
-			if (resources.get(0).getParent().getParent() != null) {
-				StoreResource parentFromResources = resources.get(0).getParent().getParent();
+			if (resources.getFirst().getParent().getParent() != null) {
+				StoreResource parentFromResources = resources.getFirst().getParent().getParent();
 				JsonObject jFolder = new JsonObject();
 				jFolder.addProperty("id", parentFromResources.getResourceId());
 				jFolder.addProperty("name", "..");
@@ -1077,7 +1077,7 @@ public class PlayerApiServlet extends GuiHttpServlet {
 			res = renderer.getMediaStore().getResources(id, false);
 			StoreItem item;
 			if (res.size() == 1) {
-				StoreResource resource = res.get(0);
+				StoreResource resource = res.getFirst();
 				item = resource instanceof StoreItem storeItem ? storeItem : null;
 			} else {
 				// another error
@@ -1143,7 +1143,7 @@ public class PlayerApiServlet extends GuiHttpServlet {
 			res = renderer.getMediaStore().getResources(id, false);
 			StoreItem item;
 			if (res.size() == 1) {
-				StoreResource resource = res.get(0);
+				StoreResource resource = res.getFirst();
 				item = resource instanceof StoreItem storeItem ? storeItem : null;
 			} else {
 				// another error
@@ -1187,7 +1187,7 @@ public class PlayerApiServlet extends GuiHttpServlet {
 			res = renderer.getMediaStore().getResources(id, false);
 			StoreItem item;
 			if (res.size() == 1) {
-				StoreResource resource = res.get(0);
+				StoreResource resource = res.getFirst();
 				item = resource instanceof StoreItem storeItem ? storeItem : null;
 			} else {
 				// another error
@@ -1523,7 +1523,7 @@ public class PlayerApiServlet extends GuiHttpServlet {
 								List<StoreResource> folderChildren = renderer.getMediaStore().getResources(folder.getId(), true);
 								UMSUtils.filterResourcesByName(folderChildren, value, true, true);
 								if (!folderChildren.isEmpty()) {
-									dlnaChild.addProperty("id", folderChildren.get(0).getId());
+									dlnaChild.addProperty("id", folderChildren.getFirst().getId());
 								}
 							}
 							dlnaChilds.add(dlnaChild);
@@ -1546,7 +1546,7 @@ public class PlayerApiServlet extends GuiHttpServlet {
 					List<StoreResource> folderChildren = renderer.getMediaStore().getResources(folder.getId(), true);
 					UMSUtils.filterResourcesByName(folderChildren, value, true, true);
 					if (!folderChildren.isEmpty()) {
-						dlnaChild.addProperty("id", folderChildren.get(0).getId());
+						dlnaChild.addProperty("id", folderChildren.getFirst().getId());
 					}
 				}
 				object.add(memberName, dlnaChild);

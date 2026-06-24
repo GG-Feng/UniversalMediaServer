@@ -355,18 +355,17 @@ public class DbSearchRequestHandler extends BaseSearchRequestHandler {
 
 
 	private String getTreeStatement(String subtreeId) {
-		String tree = String.format("WITH RECURSIVE tree(id, parent_id, name) AS (" +
-			"    SELECT id, parent_id, name" +
-			"    FROM STORE_IDS" +
-			"    WHERE id = %s" +
-			"\n" +
-			"    UNION ALL" +
-			"\n" +
-			"    SELECT t.id, t.parent_id, t.name" +
-			"    FROM STORE_IDS t" +
-			"    INNER JOIN tree ON t.parent_id = tree.id " +
-			")\n" +
-			"", subtreeId);
+		String tree = String.format("""
+			WITH RECURSIVE tree(id, parent_id, name) AS (\
+			    SELECT id, parent_id, name\
+			    FROM STORE_IDS\
+			    WHERE id = %s
+			    UNION ALL
+			    SELECT t.id, t.parent_id, t.name\
+			    FROM STORE_IDS t\
+			    INNER JOIN tree ON t.parent_id = tree.id \
+			)
+			""", subtreeId);
 
 		return tree;
 	}

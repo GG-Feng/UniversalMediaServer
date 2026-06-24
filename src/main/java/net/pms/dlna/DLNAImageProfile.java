@@ -17,6 +17,7 @@
 package net.pms.dlna;
 
 import java.awt.Dimension;
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -62,6 +63,7 @@ import org.slf4j.LoggerFactory;
 @SuppressWarnings({"checkstyle:MethodName", "checkstyle:ParameterName"})
 public class DLNAImageProfile implements Comparable<DLNAImageProfile>, Serializable {
 
+	@Serial
 	private static final long serialVersionUID = 1L;
 	private static final Logger LOGGER = LoggerFactory.getLogger(DLNAImageProfile.class);
 

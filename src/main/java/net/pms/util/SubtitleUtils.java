@@ -498,7 +498,7 @@ public class SubtitleUtils {
 		FileUtils.copyFile(tempSubs, temp);
 		try (
 			BufferedReaderDetectCharsetResult input = FileUtil.createBufferedReaderDetectCharset(temp, StandardCharsets.UTF_8);
-			BufferedWriter output = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(outputSubs), input.getCharset()));
+			BufferedWriter output = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(outputSubs), input.getCharset()))
 		) {
 			String line;
 			String[] format = null;
@@ -619,7 +619,7 @@ public class SubtitleUtils {
 		Pattern timePattern = Pattern.compile("[0-9]:[0-9]{2}:[0-9]{2}.[0-9]{2},[0-9]:[0-9]{2}:[0-9]{2}.[0-9]{2},");
 		try (
 			BufferedReader input = new BufferedReader(new InputStreamReader(new FileInputStream(tempSubs), subsFileCharset));
-			BufferedWriter output = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(outputSubs), StandardCharsets.UTF_8));
+			BufferedWriter output = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(outputSubs), StandardCharsets.UTF_8))
 		) {
 			String line;
 			outputString.append("[Script Info]\n");
@@ -1191,7 +1191,7 @@ public class SubtitleUtils {
 			}
 			return o1.isExternal() ? -1 : 1;
 		});
-		MediaSubtitle result = candidatesList.get(0);
+		MediaSubtitle result = candidatesList.getFirst();
 		int priority = getPriorityIndex(languagePriorities, result.getLang());
 		if (priority == languagePriorities.size()) {
 			if (LOGGER.isTraceEnabled()) {

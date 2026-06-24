@@ -32,7 +32,6 @@ import java.nio.file.Files;
 import java.nio.file.InvalidPathException;
 import java.nio.file.LinkOption;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -1746,7 +1745,7 @@ public class FileUtil {
 
 		try {
 			if (folder == null) {
-				folder = Paths.get("");
+				folder = Path.of("");
 			}
 			if (isBlank(extension)) {
 				Path result = folder.resolve(baseFileName);
@@ -2397,7 +2396,7 @@ public class FileUtil {
 		String[] paths = osPath.split(File.pathSeparator);
 		for (String path : paths) {
 			try {
-				Path pathToAdd = Paths.get(path);
+				Path pathToAdd = Path.of(path);
 				result.add(pathToAdd);
 			} catch (InvalidPathException e) {
 				LOGGER.debug("Skipping invalid path {}", e.getMessage());
@@ -2471,7 +2470,7 @@ public class FileUtil {
 		for (String extension : extensions) {
 			for (Path path : osPath) {
 				if (path == null) {
-					path = Paths.get("").toAbsolutePath();
+					path = Path.of("").toAbsolutePath();
 				}
 
 				if (extension == null) {
